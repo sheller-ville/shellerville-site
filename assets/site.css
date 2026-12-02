@@ -435,7 +435,7 @@ p,dd,li,.h3,.h4{text-wrap:pretty}
 
 /* partner chips */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{border:1px solid rgba(255,255,255,.35);color:var(--white);font:600 15px/1 var(--font);padding:12px 16px}
+.chips > span{border:1px solid rgba(255,255,255,.35);color:var(--white);font:600 15px/1 var(--font);padding:12px 16px}
 
 /* headline numbers */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -604,15 +604,15 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .ready .a-print{animation:shPrint 2.2s steps(14,end) both}
 .h-cases .d6{animation-delay:2.4s!important}
 /* partner chips in the brand palette */
-.chips span{border:0;transition:transform var(--dur-base) var(--ease-pop)}
-.chips span:nth-child(6n+1){background:var(--yellow);color:var(--black)}
-.chips span:nth-child(6n+2){background:var(--pink);color:var(--black)}
-.chips span:nth-child(6n+3){background:var(--red);color:var(--white)}
-.chips span:nth-child(6n+4){background:var(--teal-deep);color:var(--white)}
-.chips span:nth-child(6n+5){background:var(--paper);color:var(--black)}
-.chips span:nth-child(6n+6){background:var(--green);color:var(--black)}
-.chips span:nth-child(odd):hover{transform:rotate(-3deg) translateY(-2px)}
-.chips span:nth-child(even):hover{transform:rotate(3deg) translateY(-2px)}
+.chips > span{border:0;transition:transform var(--dur-base) var(--ease-pop)}
+.chips > span:nth-child(6n+1){background:var(--yellow);color:var(--black)}
+.chips > span:nth-child(6n+2){background:var(--pink);color:var(--black)}
+.chips > span:nth-child(6n+3){background:var(--red);color:var(--white)}
+.chips > span:nth-child(6n+4){background:var(--teal-deep);color:var(--white)}
+.chips > span:nth-child(6n+5){background:var(--paper);color:var(--black)}
+.chips > span:nth-child(6n+6){background:var(--green);color:var(--black)}
+.chips > span:nth-child(odd):hover{transform:rotate(-3deg) translateY(-2px)}
+.chips > span:nth-child(even):hover{transform:rotate(3deg) translateY(-2px)}
 
 .nwh{white-space:nowrap}
 
