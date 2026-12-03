@@ -251,7 +251,7 @@
 .cb-hero .board{border-color:rgba(255,255,255,.12);border-bottom:0}
 .cb-hero .board .win{max-height:684px}
 .cb-hero .launch{display:block;width:100%;height:auto;background:#000}
-@media (prefers-reduced-motion:reduce){.cb-hero .launch{display:none}.cb-hero .win::after{content:"";display:block;width:100%;aspect-ratio:2880/1669;background:url(images/case-critbeat-hero.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.cb-hero .launch{display:none}.cb-hero .win::after{content:"";display:block;width:100%;aspect-ratio:16/9;background:var(--still) center/cover}}
 .ready .cb-hero .board{animation:heroUp .9s var(--ease-out) .1s both}
 .ready .cb-hero .d1{animation:dotIn .9s var(--ease-out) .3s both}
 .ready .cb-hero .d2{animation:dotIn .9s var(--ease-out) .45s both}
@@ -442,7 +442,7 @@
   <section class="cb-hero">
     <div class="wrap">
       <span class="dot d1"></span><span class="dot d2"></span>
-      <figure class="board hero"><div class="win">
+      <figure class="board hero" style="--still:url(images/case-critbeat-hero.jpg)"><div class="win">
         <video class="launch" autoplay muted loop playsinline preload="metadata" poster="images/case-critbeat-hero.jpg" aria-label="CritBeat launch video: a short check-in, one answer per team, so you walk into crit knowing where to start">
           <source src="images/case-critbeat-launch.webm" type="video/webm">
           <source src="images/case-critbeat-launch.mp4" type="video/mp4">

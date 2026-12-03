@@ -11,8 +11,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Figpals case study / Christine Sheller</title>
-<meta name="description" content="When beloved characters go missing: building the Department of Missing Figpals, partnering with the Figma team to create an AI-powered showcase experience.">
+<title>Figpals / Christine Sheller</title>
+<meta name="description" content="Figma asked me to show what Make could do. I turned their April Fools’ Figpals into a missing-persons case, the Department of Missing Figpals, and built most of it in a day.">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
@@ -23,6 +23,387 @@
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/motion.js" defer></script>
 <script src="assets/pulse.js" defer></script>
+<style>
+/* ===== O3 case study: page-only styles (scoped to .o3) ===== */
+.o3 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.o3 .tags li{border:1.5px solid var(--black);padding:6px 12px;font:600 13px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--black)}
+.o3 .cs-head .back{margin-bottom:36px}
+.o3 .cs-head .h2 .accent{display:block}
+
+/* hero */
+.o3-hero{background:var(--paper);padding:0}
+.o3-hero svg{display:block;width:100%;height:auto;background:#000}
+.o3-hero .arch{transform-box:fill-box;transform-origin:50% 100%}
+.ready .o3-hero .arch{animation:archUp 1s var(--ease-out) both}
+.ready .o3-hero .arch:nth-of-type(2){animation-delay:.08s}
+.ready .o3-hero .arch:nth-of-type(3){animation-delay:.16s}
+.ready .o3-hero .arch:nth-of-type(4){animation-delay:.24s}
+.ready .o3-hero .sun{animation:sunDrop 1.2s var(--ease-out) .1s both}
+.ready .o3-hero .doodle{animation:inkIn 1.1s var(--ease-out) .5s both}
+@keyframes archUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sunDrop{from{transform:translateY(-40%) scale(.85)}to{transform:none}}
+@keyframes inkIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+
+/* problem + solution */
+.o3 .ps{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.o3 .ps > div{display:flex;flex-direction:column;gap:20px;padding-right:56px}
+.o3 .ps > div + div{padding:0 0 0 56px;border-left:1px solid var(--hair)}
+.o3 .ps .h3{font-size:clamp(30px,2.8vw,40px);line-height:1.12;letter-spacing:-.035em;color:var(--red)}
+.o3 .ps p:not(.kicker){margin:0;font:400 21px/1.55 var(--font);color:var(--ink)}
+
+/* results */
+.o3 .res .h2{color:var(--red)}
+.o3 .res .lede{color:var(--white);font-size:21px;max-width:none;margin-bottom:8px}
+.o3 .res .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.o3 .res .stats > div{border-top-color:rgba(255,255,255,.3)}
+.o3 .res .stats b{color:var(--pink);font-size:clamp(48px,5vw,72px)}
+.o3 .res .stats p{color:var(--white)}
+
+/* beliefs */
+.o3 .beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;list-style:none;margin:0;padding:0}
+.o3 .beliefs li{border-top:2px solid var(--black);padding-top:28px;display:flex;flex-direction:column;gap:24px}
+.o3 .beliefs .mk{width:56px;height:56px;display:block}
+.o3 .beliefs .h3{font-size:clamp(30px,2.8vw,40px);line-height:1.12;letter-spacing:-.035em;color:var(--black)}
+.o3 .beliefs p{margin:0;font:400 21px/1.55 var(--font);color:var(--ink)}
+
+/* delivered: tabs */
+.o3 .deliv .h2{color:var(--red)}
+.o3 .tabrow{display:flex;gap:40px;border-bottom:1px solid var(--hair);margin:0 0 40px;padding:0;overflow-x:auto;scrollbar-width:none}
+.o3 .tabrow::-webkit-scrollbar{display:none}
+.o3 .tabrow button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:0 0 16px;margin:0 0 -1px;cursor:pointer;flex:0 0 auto;font:800 20px/1.2 var(--font);letter-spacing:-.02em;color:var(--meta);transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.o3 .tabrow button:hover{color:var(--black)}
+.o3 .tabrow button[aria-selected="true"]{color:var(--black);border-bottom-color:var(--black)}
+.o3 .panel[hidden]{display:none}
+.o3 .panel > .lede{margin:0 0 32px;font-size:21px;max-width:44em;color:var(--ink)}
+.o3 .panel.on > *{animation:panelIn .5s var(--ease-out) both}
+
+/* sub-tabs inside the dark matrix board */
+.o3 .art .tabrow{gap:0 32px;border-bottom:2px solid #2e2e2b;margin:24px 0 0}
+.o3 .art .tabrow button{font:600 12px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;padding:0 0 12px;border-bottom-width:2px;margin-bottom:-2px}
+.o3 .art .tabrow button:hover{color:#a9a9a4}
+.o3 .art .tabrow button[aria-selected="true"]{color:var(--yellow);border-bottom-color:var(--yellow)}
+.o3 .art .panel{padding-top:8px}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* artifact boards (dark, like the Miro originals) */
+.o3 .art{background:#181817;color:#a9a9a4;padding:32px;font-size:12px;line-height:1.5}
+.o3 .art .cap{font:600 11.5px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;margin:0 0 16px;display:block}
+.o3 .art .cap.y{color:var(--yellow);font-size:11px}
+.o3 .art .intro{font:600 17px/1.4 var(--font);letter-spacing:-.02em;color:var(--paper);margin:0 0 26px;max-width:none}
+.o3 .art p{max-width:none}
+.o3 .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.o3 .scroller > .lv{min-width:860px}
+.o3 .art .foot-line{font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;margin:24px 0 0}
+
+/* leveling matrix */
+.o3 .lv{width:100%;border-collapse:collapse;font-size:11px;line-height:1.5}
+.o3 .lv th,.o3 .lv td{text-align:left;vertical-align:top;padding:0 14px 0 0;font-weight:400}
+.o3 .lv thead th{padding-bottom:10px}
+.o3 .lv .rolelab{font:600 12.5px/1.24 var(--font);letter-spacing:-.02em;color:var(--paper);white-space:pre-line;display:block}
+.o3 .lv th.hilite .rolelab{color:var(--red)}
+.o3 .lv thead th .ul{display:block;height:2px;background:#2e2e2b;margin-top:10px}
+.o3 .lv th.hilite .ul{background:var(--red)}
+.o3 .lv td.hilite{color:var(--paper)}
+.o3 .lv .rowlab{font:600 10.5px/1.4 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#787873;width:92px}
+.o3 .lv tbody tr > *{padding-top:16px;padding-bottom:16px}
+.o3 .lv tbody tr + tr > *{border-top:1px solid #242422}
+.o3 .lv td{color:#a9a9a4}
+
+/* core values */
+.o3 .vals{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.o3 .val{background:#2fb4ce;color:#0f0f0f;padding:15px 14px 10px;min-height:196px;display:flex;flex-direction:column;justify-content:space-between}
+.o3 .val h4{font:800 15px/1.18 var(--font);letter-spacing:-.03em;margin:0 0 8px;color:#0f0f0f}
+.o3 .val p{font:400 11px/1.46 var(--font);margin:0;color:#0f0f0f}
+.o3 .val .num{font:800 44px/.92 var(--font);letter-spacing:-.05em;color:var(--paper);margin-top:14px}
+.o3 .after-art{margin-top:48px;display:flex;flex-direction:column;gap:40px}
+.o3 .after-art .pull{margin:0}
+.o3 .after-art .pull p{color:var(--black);font-size:clamp(26px,3vw,44px)}
+.o3 .after-art .pull cite{color:var(--legal)}
+.o3 .after-art .kicker{margin-bottom:14px}
+
+/* goal house */
+.o3 .roof{position:relative;min-height:178px;margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.o3 .roof svg{position:absolute;inset:0;width:100%;height:100%}
+.o3 .roof .goal{position:relative;width:34%;max-width:420px;text-align:center}
+.o3 .roof .goal .k{font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#2fb4ce;display:block;margin-bottom:8px}
+.o3 .roof .goal .l{font:600 17px/1.34 var(--font);letter-spacing:-.02em;color:var(--paper);margin:0}
+.o3 .vband{display:flex;align-items:center;background:#0e0e0d;padding:13px 16px;margin-bottom:10px}
+.o3 .vband .k{font:600 10.5px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;width:84px;flex:none}
+.o3 .vband .v{flex:1;text-align:center;font:400 12.5px/1.4 var(--font);color:var(--paper)}
+.o3 .gp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:start}
+.o3 .focus{background:var(--red);color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.o3 .focus b{font:800 17px/1.1 var(--font);letter-spacing:-.03em}
+.o3 .focus span{font:800 13px/1.18 var(--font);letter-spacing:-.02em}
+.o3 .gp .goal{background:#1971e9;color:#fff;padding:10px 12px;margin-top:6px;font:400 11px/1.44 var(--font)}
+
+/* wins wall */
+.o3 .wins{display:flex;flex-wrap:wrap;gap:28px;list-style:none;margin:0;padding:8px 0 0}
+.o3 .wins li{width:300px;padding:28px;font:800 20px/1.25 var(--font);letter-spacing:-.02em;color:var(--black);box-shadow:4px 5px 0 rgba(0,0,0,.25)}
+.o3 .wins li:nth-child(1){background:var(--yellow);transform:rotate(-2deg)}
+.o3 .wins li:nth-child(2){background:var(--pink);transform:rotate(1.5deg)}
+.o3 .wins li:nth-child(3){background:var(--teal-deep);color:var(--white);transform:rotate(-1deg)}
+
+/* leadership playbook board */
+.o3 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0 0 24px;padding:0}
+.o3 .pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.o3 .pb > div{min-width:0}
+.o3 .rate{min-width:400px}
+.o3 .bel-sec{padding-bottom:48px}
+.o3 .deliv{padding-top:72px}
+.o3 .rate{width:100%;border-collapse:collapse}
+.o3 .rate th{font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;text-align:left;padding:0 0 10px;font-weight:600}
+.o3 .rate td{padding:10px 12px 10px 0;border-top:1px solid #444442;vertical-align:middle}
+.o3 .rate td:first-child{font:700 12.5px/1.3 var(--font);color:#d1d1c9;width:34%}
+.o3 .chip{display:inline-block;padding:4px 8px;font:600 10.5px/1.2 var(--cond);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.o3 .chip.ex{background:#148871;color:#fff}
+.o3 .chip.me{border:1px solid #73736e;color:#d1d1c9}
+.o3 .chip.ng{background:var(--red);color:#fff}
+.o3 .fc{font:700 12px/1 var(--font);color:var(--yellow);white-space:nowrap}
+.o3 .fc::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--yellow);margin-right:6px;vertical-align:-2px}
+.o3 .note{font:400 12px/1.5 var(--font);color:#787873;margin:16px 0 0}
+.o3 .qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.o3 .qs li{background:#1971e9;color:#fff;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:14px}
+.o3 .qs .q{font:800 17px/1.1 var(--font);letter-spacing:-.03em}
+.o3 .qs .g{font:700 13px/1.35 var(--font);margin:0 0 8px}
+.o3 .qs .sup{display:flex;flex-wrap:wrap;gap:6px}
+.o3 .qs .sup span{background:#0f4cad;padding:4px 8px;font:400 11px/1.3 var(--font)}
+.o3 .qs .sup b{font:600 9.5px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-right:6px}
+
+/* responsive */
+@media (max-width:1000px){
+  .o3 .ps{grid-template-columns:1fr;gap:48px}
+  .o3 .ps > div{padding:0}
+  .o3 .ps > div + div{padding:48px 0 0;border-left:0;border-top:1px solid var(--hair)}
+  .o3 .beliefs{grid-template-columns:1fr;gap:40px}
+  .o3 .res .stats{grid-template-columns:1fr}
+  .o3 .vals{grid-template-columns:repeat(2,1fr)}
+  .o3 .gp{grid-template-columns:1fr 1fr}
+  .o3 .steps{grid-template-columns:1fr 1fr}
+  .o3 .pb{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+@media (max-width:640px){
+  .o3 .art{padding:20px}
+  .o3 .vals,.o3 .gp,.o3 .steps{grid-template-columns:1fr}
+  .o3 .val{min-height:0}
+  .o3 .roof{min-height:150px;align-items:flex-end}
+  .o3 .roof .goal{width:62%;padding-bottom:8px}
+  .o3 .vband{flex-wrap:wrap;gap:8px}
+  .o3 .vband .k{width:100%}
+  .o3 .vband .v{flex:0 0 auto;text-align:left}
+  .o3 .tabrow{gap:28px}
+  .o3 .tabrow button{font-size:17px}
+  .o3 .wins li{width:100%}
+  .o3 .ps p:not(.kicker),.o3 .beliefs p{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ready .o3-hero .arch,.ready .o3-hero .sun,.ready .o3-hero .doodle,.o3 .panel.on > *{animation:none}
+}
+.o3 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== CritBeat additions ===== */
+.cb-hero{background:#000;padding:0;overflow:hidden}
+.cb-hero .wrap{position:relative;padding-top:56px;padding-bottom:0}
+.cb-hero .shot{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12);border-bottom:0}
+.cb-hero .dot{position:absolute;border-radius:50%}
+.cb-hero .d1{width:120px;height:120px;background:var(--yellow);right:-10px;top:10px}
+.cb-hero .d2{width:70px;height:70px;background:var(--pink);right:120px;top:40px}
+.o3 .pos{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:stretch}
+.o3 .pos .ax{font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;display:flex;align-items:center}
+.o3 .pos .ax.top{justify-content:center;padding-bottom:6px}
+.o3 .pos .cell{background:#0e0e0d;padding:18px;min-height:150px;display:flex;flex-direction:column;gap:10px}
+.o3 .pos .cell.hi{background:var(--red)}
+.o3 .pos .cell .t{font:600 11px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#787873;margin:0}
+.o3 .pos .cell.hi .t{color:#fff}
+.o3 .pos .tools{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.o3 .pos .tools li{border:1px solid #444442;color:#d1d1c9;padding:5px 9px;font:400 12px/1.2 var(--font)}
+.o3 .pos .cell.hi .tools li{background:#fff;color:var(--black);border-color:#fff;font-weight:800}
+.o3 .brand{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.o3 .brand .tag{font:800 clamp(28px,3vw,44px)/1.1 var(--font);letter-spacing:-.035em;color:var(--paper);margin:0 0 6px}
+.o3 .brand .tag b{color:var(--yellow)}
+.o3 .brand ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.o3 .brand li{font:400 14px/1.5 var(--font);color:#d1d1c9;border-top:1px solid #242422;padding-top:10px}
+.o3 .brand li b{color:var(--paper);display:block;font-weight:700}
+.o3 .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.o3 .sw div{height:72px;display:flex;align-items:flex-end;padding:8px;font:600 10.5px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.o3 .rank{width:100%;border-collapse:collapse}
+.o3 .rank th{font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;text-align:left;padding:0 12px 10px 0}
+.o3 .rank td{padding:12px 12px 12px 0;border-top:1px solid #242422;vertical-align:top;font:400 13px/1.45 var(--font);color:#d1d1c9}
+.o3 .rank td:first-child{font:800 15px/1.2 var(--font);color:var(--yellow);width:30px}
+.o3 .rank td:last-child{white-space:nowrap;color:#787873;font:600 11px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.o3 .stack{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.o3 .stack img{width:100%;height:auto;display:block;border:1px solid #2e2e2b}
+.o3 .stack ol{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:12px;font:400 14px/1.5 var(--font);color:#d1d1c9}
+.o3 .stack li b{color:var(--paper)}
+@media (max-width:1000px){.o3 .pos{grid-template-columns:1fr}.o3 .pos .ax.side{display:none}.o3 .brand,.o3 .stack{grid-template-columns:1fr}}
+@media (max-width:640px){.o3 .sw{grid-template-columns:repeat(2,1fr)}.o3 .rank td:last-child{white-space:normal}.cb-hero .d1,.cb-hero .d2{display:none}}
+
+/* artifact boards */
+.o3 .board{margin:0;background:#181817;border:1px solid #2e2e2b;position:relative}
+.o3 .board img{display:block;width:100%;height:auto}
+.o3 .board .win{max-height:720px;overflow:hidden;position:relative}
+.o3 .board.pan .win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(24,24,23,0),#181817)}
+.o3 .board.open .win{max-height:none}.o3 .board.open .win::after{display:none}
+.o3 .board .more{appearance:none;border:0;background:var(--yellow);color:var(--black);font:800 14px/1 var(--font);padding:12px 16px;cursor:pointer;position:absolute;right:16px;top:660px;z-index:1}
+.o3 .board.open .more{position:static;margin:16px}
+.o3 .board.tall .win{max-height:720px}
+.o3 .board figcaption{font:600 11.5px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;padding:14px 16px;border-top:1px solid #2e2e2b}
+.o3 .pair{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+.cb-hero .board{border-color:rgba(255,255,255,.12);border-bottom:0}
+.cb-hero .board .win{max-height:684px}
+.cb-hero .launch{display:block;width:100%;height:auto;background:#000}
+@media (prefers-reduced-motion:reduce){.cb-hero .launch{display:none}.cb-hero .win::after{content:"";display:block;width:100%;aspect-ratio:16/9;background:var(--still) center/cover}}
+.ready .cb-hero .board{animation:heroUp .9s var(--ease-out) .1s both}
+.ready .cb-hero .d1{animation:dotIn .9s var(--ease-out) .3s both}
+.ready .cb-hero .d2{animation:dotIn .9s var(--ease-out) .45s both}
+@keyframes heroUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes dotIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.o3 .pair{grid-template-columns:1fr}}
+@media (max-width:640px){.o3 .board .win,.cb-hero .board .win{max-height:460px}.o3 .board .more{top:400px}}
+@media (prefers-reduced-motion:reduce){.ready .cb-hero .board,.ready .cb-hero .d1,.ready .cb-hero .d2{animation:none}}
+
+.o3 .finds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.o3 .finds div{background:#0e0e0d;padding:18px}
+.o3 .finds b{font:800 40px/1 var(--font);letter-spacing:-.04em;color:var(--yellow);display:block}
+.o3 .finds b small{font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#787873}
+.o3 .finds p{margin:8px 0 0;font:400 13px/1.4 var(--font);color:#d1d1c9}
+.o3 .brand .spec{font:400 13px/1.5 var(--font);color:#a9a9a4;margin:18px 0 0}
+.o3 .tag .cyc{position:relative;display:block;height:1.15em;color:var(--yellow)}
+.o3 .tag .cyc span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:cyc 12s linear infinite}
+.o3 .tag .cyc span:nth-child(1){animation-delay:0s}.o3 .tag .cyc span:nth-child(2){animation-delay:2s}.o3 .tag .cyc span:nth-child(3){animation-delay:4s}.o3 .tag .cyc span:nth-child(4){animation-delay:6s}.o3 .tag .cyc span:nth-child(5){animation-delay:8s}.o3 .tag .cyc span:nth-child(6){animation-delay:10s}
+@keyframes cyc{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}15%{opacity:1;transform:none}19%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
+.o3 .passes{display:flex;gap:18px;margin:0 0 18px;font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#a9a9a4}
+.o3 .passes i,.o3 .hit i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.o3 ol.rank{list-style:none;margin:0;padding:0}
+.o3 ol.rank li{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:start;padding:12px 0;border-top:1px solid #242422}
+.o3 ol.rank .n{font:800 20px/1.2 var(--font);color:var(--yellow)}
+.o3 ol.rank p{margin:0;font:400 14px/1.45 var(--font);color:#d1d1c9}
+.o3 .hit{white-space:nowrap;padding-top:4px}
+.o3 .steps2{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:14px;font:400 14px/1.5 var(--font);color:#d1d1c9}
+.o3 .steps2 li b{color:var(--paper)}
+.o3 .stack img{width:100%;height:auto;display:block;border:1px solid #2e2e2b}
+@media (max-width:640px){.o3 .finds{grid-template-columns:1fr}.o3 .tag .cyc{height:1.2em}}
+@media (prefers-reduced-motion:reduce){.o3 .tag .cyc span{animation:none}.o3 .tag .cyc span:first-child{opacity:1}}
+
+/* bigger, simpler artifact boards */
+.o3 .art.big{padding:48px;font-size:17px}
+.o3 .map{display:grid;grid-template-columns:auto 1fr;gap:16px}
+.o3 .map .ax{font:600 13px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#a9a9a4;display:flex;justify-content:space-between}
+.o3 .map .ax.y{display:grid;grid-template-rows:1fr 1fr;gap:12px;align-items:center;justify-items:center}
+.o3 .map .ax.y span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.o3 .map .ax.x{grid-column:2;text-align:center}
+.o3 .map .ax.x span{flex:1}
+.o3 .map .cells{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.o3 .map .cell{background:#0e0e0d;padding:28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.o3 .map .cell.hi{background:var(--red)}
+.o3 .map .cell .t{margin:0;font:600 13px/1.4 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#a9a9a4}
+.o3 .map .cell.hi .t{color:#fff}
+.o3 .map .who{margin:0;font:700 20px/1.3 var(--font);letter-spacing:-.02em;color:var(--paper)}
+.o3 .map .who.big{font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.04em;color:#fff}
+.o3 .art.big .tag{font:800 clamp(44px,5.5vw,80px)/1.02 var(--font);letter-spacing:-.04em;color:var(--paper);margin:0 0 32px}
+.o3 .art.big .sw{grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 36px}
+.o3 .art.big .sw div{height:110px;font-size:12px}
+.o3 .vals2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+.o3 .vals2 li{font:700 22px/1.25 var(--font);letter-spacing:-.025em;color:var(--paper);border-top:1px solid #2e2e2b;padding-top:14px}
+.o3 .top5{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.o3 .top5 li{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-top:1px solid #2e2e2b}
+.o3 .top5 li:first-child{border-top:0;padding-top:0}
+.o3 .top5 b{font:800 48px/1 var(--font);letter-spacing:-.04em;color:var(--yellow)}
+.o3 .top5 p{margin:0;font:700 22px/1.3 var(--font);letter-spacing:-.02em;color:var(--paper)}
+.o3 .line{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.o3 .line li{background:#0e0e0d;padding:20px 18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--yellow)}
+.o3 .line li:nth-child(2){border-top-color:var(--pink)}.o3 .line li:nth-child(3){border-top-color:var(--red)}.o3 .line li:nth-child(4){border-top-color:var(--teal-deep)}.o3 .line li:nth-child(5){border-top-color:var(--green)}
+.o3 .line b{font:800 20px/1.1 var(--font);letter-spacing:-.025em;color:var(--paper)}
+.o3 .line span{font:400 14px/1.4 var(--font);color:#a9a9a4}
+.o3 .shot2{display:block;width:100%;max-width:720px;height:auto;border:1px solid #2e2e2b;margin:0 auto}
+@media (max-width:800px){.o3 .art.big{padding:24px}.o3 .map{grid-template-columns:1fr}.o3 .map .ax.y{display:none}.o3 .map .ax.x{grid-column:1}.o3 .map .cells{grid-template-columns:1fr}.o3 .vals2{grid-template-columns:1fr}.o3 .line{grid-template-columns:1fr 1fr}.o3 .top5 li{grid-template-columns:48px 1fr}.o3 .top5 b{font-size:34px}.o3 .top5 p{font-size:18px}.o3 .art.big .sw div{height:72px}}
+
+/* ===== CritBeat: the work, how we built it, the film ===== */
+.o3 .cbwork .h2,.o3 .built .h2,.o3 .film .h2{color:var(--red)}
+.o3 .cbwork{padding-top:72px}
+.o3 .cbwork .live{margin:6px 0 0}
+.o3 .cbwork .live a{font:800 18px/1.3 var(--font);letter-spacing:-.02em;color:var(--black);text-decoration:none;border-bottom:2px solid var(--black)}
+.o3 .cbwork .live a:hover{color:var(--red);border-color:var(--red)}
+.o3 .shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.o3 .shots figure{margin:0}
+.o3 .shots .win{background:#0e0e0d;border:1px solid var(--hair);overflow:hidden;aspect-ratio:16/10}
+.o3 .shots img{display:block;width:100%;height:auto}
+.o3 .shots figcaption{margin-top:10px;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal)}
+.o3 .stages{width:100%;border-collapse:collapse}
+.o3 .stages th,.o3 .stages td{text-align:left;vertical-align:top;padding:24px 32px 24px 0;border-top:1px solid var(--hair);font:400 17px/1.6 var(--font);color:var(--black)}
+.o3 .stages thead th{padding:0 32px 14px 0;border-top:0;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal)}
+.o3 .stages tbody th{font:800 26px/1.15 var(--font);letter-spacing:-.03em;width:200px}
+.o3 .stages td:nth-child(2){color:var(--ink);width:36%}
+.o3 .stages td:last-child{padding-right:0}
+.o3 .stages tbody tr:last-child > *{border-bottom:1px solid var(--hair)}
+.o3 .film .yt{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.o3 .film .yt .play{appearance:none;border:0;padding:0;margin:0;background:#000;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.o3 .film .yt .play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.o3 .film .yt .play:hover img{transform:scale(1.02)}
+.o3 .film .yt .pb{position:absolute;left:24px;bottom:24px;height:48px;padding:0 22px 0 20px;border-radius:999px;background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;font:800 15px/1 var(--font);letter-spacing:-.01em;transition:transform var(--dur-fast) var(--ease-out)}
+.o3 .film .yt .play:hover .pb{transform:scale(1.08)}
+.o3 .film .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.o3 .strip{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.o3 .strip li{background:#000;overflow:hidden;aspect-ratio:16/9}
+.o3 .strip img{display:block;width:100%;height:100%;object-fit:cover}
+.o3 .quotes{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.o3 .quotes li{border-top:1px solid var(--hair);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.o3 .quotes .q{margin:0;font:800 clamp(24px,2.2vw,28px)/1.2 var(--font);letter-spacing:-.03em;color:var(--black)}
+.o3 .quotes p{margin:0;font:400 17px/1.6 var(--font);color:var(--ink)}
+@media (max-width:1000px){
+  .o3 .shots{grid-template-columns:1fr}
+  .o3 .stages,.o3 .stages thead,.o3 .stages tbody,.o3 .stages tr,.o3 .stages th,.o3 .stages td{display:block}
+  .o3 .stages thead{display:none}
+  .o3 .stages tbody th,.o3 .stages td{width:auto;padding:0;border:0}
+  .o3 .stages tbody tr{padding:24px 0;border-top:1px solid var(--hair)}
+  .o3 .stages tbody th{margin-bottom:12px}
+  .o3 .stages td + td{margin-top:12px}
+  .o3 .stages tbody tr:last-child > *{border-bottom:0}
+  .o3 .stages tbody tr:last-child{border-bottom:1px solid var(--hair)}
+  .o3 .strip{grid-template-columns:repeat(3,1fr)}
+  .o3 .quotes{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:640px){.o3 .strip{grid-template-columns:repeat(2,1fr)}.o3 .film .yt .pb{left:16px;bottom:16px;height:40px;padding:0 16px 0 14px;font-size:13px}}
+
+/* product carousel */
+.o3 .car{position:relative}
+.o3 .car .track{list-style:none;margin:0;padding:0;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.o3 .car .track::-webkit-scrollbar{display:none}
+.o3 .car .sl{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.o3 .car .sl img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--hair);background:#0e0e0d}
+.o3 .car .sl.tall .win{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ededeb;border:1px solid var(--hair)}
+.o3 .car .sl.tall img{position:absolute;left:50%;top:50%;height:88%;width:auto;aspect-ratio:auto;object-fit:contain;border:0;background:#fff;transform:translate(-50%,-50%);box-shadow:0 24px 48px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08);z-index:1}
+.o3 .car .sl.top img{object-position:top}
+.o3 .car .cap{margin:14px 0 0;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal)}
+.o3 .car .ctl{display:flex;align-items:center;gap:20px;margin-top:24px}
+.o3 .car .ctl button{appearance:none;width:56px;height:56px;border:1.5px solid var(--black);background:none;color:var(--black);font:800 22px/1 var(--font);cursor:pointer;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.o3 .car .ctl button:hover{background:var(--black);color:#fff}
+.o3 .car .count{margin:0;font:600 14px/1 var(--cond);letter-spacing:.14em;color:var(--legal)}
+.o3 .car .count b{color:var(--black)}
+@media (max-width:640px){.o3 .car .ctl button{width:44px;height:44px;font-size:18px}}
+
+/* what broke */
+.o3 .broke .h2{color:var(--red)}
+.o3 .fails{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.o3 .fails li{border-top:1px solid var(--hair);padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.o3 .fails .h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15;letter-spacing:-.03em;color:var(--black)}
+.o3 .fails p{margin:0;font:400 17px/1.6 var(--font);color:var(--ink)}
+@media (max-width:800px){.o3 .fails{grid-template-columns:1fr;gap:32px}}
+
+/* moves table + stats count */
+.o3 .moves th,.o3 .moves td{padding-right:48px}
+.o3 .moves tbody th{width:300px;display:flex;gap:16px;align-items:flex-start}
+.o3 .moves .n{font:800 14px/1 var(--font);color:var(--red);padding-top:8px;min-width:22px}
+.o3 .moves td:nth-child(2){width:auto;color:var(--black)}
+.o3 .res .stats[style*="--n:4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.o3 .res .stats[style*="--n:2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o3 .res .stats[style*="--n:1"]{grid-template-columns:minmax(0,1fr);max-width:480px}
+.o3 .res .pull{margin:48px 0 0;max-width:1000px}
+.o3 .res .pull p{color:var(--white);font:800 clamp(26px,3vw,40px)/1.2 var(--font);letter-spacing:-.03em;margin:0}
+.o3 .res .pull cite{display:block;margin-top:14px;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:rgba(255,255,255,.7)}
+.o3 .car.one .ctl{display:none}
+@media (max-width:1000px){.o3 .res .stats[style*="--n:4"],.o3 .res .stats[style*="--n:2"]{grid-template-columns:1fr}.o3 .moves tbody th{width:auto}}
+</style>
+
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5fa124b6-4262-4143-a192-a1fdf0e2a21d"></script>
 </head>
 <body>
@@ -57,76 +438,98 @@
   </div>
 </header>
 
-<main>
+<main class="o3 cb">
   <section class="cs-head">
     <div class="wrap in-copy">
       <a class="back" href="case-studies.html"><span class="arr" aria-hidden="true">←</span> All case studies</a>
-      <p class="kicker k-red">Case study · Figma</p>
-      <h1 class="h2">When beloved characters go missing: <span class="accent">building the Department of <span class="nw2">Missing Figpals.</span></span></h1>
-      <p class="lede">Partnering with the Figma team to create an <span class="nwh">AI-powered</span> showcase experience.</p>
-      <dl class="cs-meta"><div><dt>Client</dt><dd>Figma</dd></div><div><dt>My role</dt><dd>AI design strategist</dd></div><div><dt>Scope</dt><dd>Concept, design, Make prototyping</dd></div></dl>
+      <ul class="tags" aria-label="Topics"><li>AI</li><li>Figma Make</li><li>Concept</li></ul>
+      <h1 class="h2">When beloved characters go&nbsp;missing.</h1>
+      <p class="lede">Figma asked me to show what Make could do. I turned their April Fools’ Figpals into a <span class="nwh">missing-persons</span> case, the Department of Missing Figpals, and built most of it in a&nbsp;day.</p>
+      <dl class="cs-meta">
+        <div><dt>Client</dt><dd>Figma</dd></div>
+        <div><dt>My role</dt><dd>AI design&nbsp;strategist</dd></div>
+        <div><dt>Scope</dt><dd>Concept, design, Make&nbsp;prototyping</dd></div>
+      </dl>
     </div>
   </section>
-  <section class="section paper cs-lead-img">
-    <div class="wrap"><figure class="cs-figure rv"><video src="images/case-figpals-video.mp4" autoplay muted loop playsinline aria-label="Partnering with the Figma team to create an AI-powered showcase experience."></video></figure></div>
+  <section class="cb-hero">
+    <div class="wrap">
+      <span class="dot d1"></span><span class="dot d2"></span>
+      <figure class="board hero" style="--still:url(images/case-figpals-poster.jpg)"><div class="win"><video class="launch" autoplay muted loop playsinline preload="metadata" poster="images/case-figpals-poster.jpg" aria-label="The Department of Missing Figpals"><source src="images/case-figpals-video.mp4" type="video/mp4"></video></div></figure>
+    </div>
   </section>
   <section class="section white">
     <div class="wrap">
-      <div class="sec-head rv"><p class="kicker k-black">The story</p><h2 class="h2">Turning Figma&#x27;s own mascots into a <span class="nwh">missing-persons</span> case.</h2></div>
-      <div class="chapters">
-        <article class="chapter rv">
-          <p class="meta">Context</p>
-          <div><h3 class="h3">A showcase for what Make can do.</h3><p>Figma approached me to create a microsite showcasing the capabilities of Make, their new <span class="nwh">AI-powered</span> <span class="nwh">design-to-code</span> tool. The goal was to demonstrate what&#x27;s possible when designers can rapidly prototype and build functional experiences without traditional development constraints.</p></div>
-        </article>
-        <article class="chapter rv">
-          <p class="meta">Role + leadership</p>
-          <div><h3 class="h3">Concept, design, and build.</h3><p>As an AI design strategist, I led the conceptual development, design, and implementation of the microsite. Working collaboratively with the Figma team, I transformed their beloved April Fools&#x27; Figpals characters into an engaging narrative experience.</p></div>
-        </article>
-        <article class="chapter rv">
-          <p class="meta">Opportunity</p>
-          <div><h3 class="h3">Technical capability, told as a story.</h3><p>This project presented a unique chance to explore <span class="nwh">AI-enabled</span> design workflows while creating something that would resonate with Figma&#x27;s design community. The challenge was demonstrating Make&#x27;s technical capabilities through a concept that felt both innovative and emotionally engaging.</p></div>
-        </article>
-        <article class="chapter rv">
-          <p class="meta">Solution</p>
-          <div><h3 class="h3">The Department of Missing Figpals.</h3><p>I developed the Department of Missing Figpals, a playful take on missing persons sites that transformed Figma&#x27;s beloved cursor characters into &quot;missing&quot; design tools with their own personalities, expertise, and backstories.</p></div>
-        </article>
+      <div class="ps">
+        <div class="rv">
+          <p class="kicker k-black">The problem</p>
+          <h2 class="h3">Show off a new AI tool in a way people&nbsp;remember.</h2>
+          <p>Make was Figma’s new AI <span class="nwh">design-to-code</span> tool. The showcase had to prove what it could do and still feel like something designers would want to play&nbsp;with.</p>
+        </div>
+        <div class="rv">
+          <p class="kicker k-black">The solution</p>
+          <h2 class="h3">A <span class="nwh">missing-persons</span> site for&nbsp;cursors.</h2>
+          <p>Each Figpal got a profile, a personality and a backstory, plus a sightings feature so the community could join the search. I built it in Make, iterating on interactions straight from&nbsp;prompts.</p>
+        </div>
       </div>
     </div>
   </section>
-  <section class="section dark dots">
+  <section class="section dark res">
     <div class="wrap">
-      <div class="sec-head rv"><p class="kicker k-pink">Strategic approach</p><h2 class="display">Three moves, one direction.</h2></div>
-      <div class="os" style="--c:3"><article class="rv"><span class="n" style="background:var(--yellow);">1</span><h3 class="h4">Collaborative ideation</h3><p>Working with the Figma team, we brainstormed ways to build on the existing affection for Figpals while showcasing Make&#x27;s capabilities. The missing persons concept emerged as a way to create narrative depth around characters the community already loved.</p></article><article class="rv"><span class="n" style="background:var(--pink);">2</span><h3 class="h4"><span class="nwh">AI-powered</span> development</h3><p>Using Make&#x27;s <span class="nwh">prompt-to-code</span> functionality, I was able to rapidly iterate on complex interactions and layouts, demonstrating the tool&#x27;s potential for streamlined <span class="nwh">design-to-development</span> workflows.</p></article><article class="rv"><span class="n" style="background:var(--red);color:var(--white)">3</span><h3 class="h4">Community engagement</h3><p>The concept tapped into existing community nostalgia while creating new opportunities for user participation through the sightings feature.</p></article></div>
+      <div class="sec-head rv">
+        <p class="kicker k-white">The results</p>
+        <h2 class="h2">Most of it shipped in a&nbsp;day.</h2>
+        <p class="lede">The Figma team loved it, and it became my favorite proof of how fast AI can take an idea from concept to&nbsp;real.</p>
+      </div>
+      <div class="stats rv" style="--n:1">
+        <div><b>1 day</b><p>To build the bulk of the site in&nbsp;Make.</p></div>
+      </div>
+      <blockquote class="pull rv"><p>This all turned out so amazing, sooooooooo impressed by your Make&nbsp;skillz.</p><cite>The Figma team</cite></blockquote>
     </div>
   </section>
-  <section class="section paper">
+  <section class="section paper bel-sec">
     <div class="wrap">
-      <div class="sec-head rv"><p class="kicker k-red">Impact</p><h2 class="h2" style="color:var(--black)">What changed.</h2></div>
-      <div class="groups rv"><div><h3 class="h4">Immediate results</h3><ul><li>Successfully demonstrated Make&#x27;s capabilities for rapid prototyping and functional web development.</li><li>Created an engaging showcase that resonated with the Figma team.</li></ul></div><div><h3 class="h4">Personal learnings</h3><p>This project, and other Make projects I&#x27;ve been building, really highlight for me how AI tools can accelerate <span class="nwh">concept-to-reality</span> timelines. The bulk of this work was completed in just a day.</p></div></div>
+      <div class="sec-head rv"><p class="kicker k-black">What I believe</p></div>
+      <ul class="beliefs">
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#eb1000" filter="url(#paper-grain)"/></svg><h3 class="h3">Play is a serious way to show what a tool can&nbsp;do.</h3><p>A mystery people want to solve teaches more about a tool than a feature&nbsp;list.</p></li>
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#077387" filter="url(#paper-grain)"/></svg><h3 class="h3">Start from what people already&nbsp;love.</h3><p>The Figpals came with <span class="nwh">built-in</span> affection, so the story had a head&nbsp;start.</p></li>
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,6 54,50 2,50" fill="#ffbe00" filter="url(#paper-grain)"/></svg><h3 class="h3">AI makes the build fast. You still need the&nbsp;idea.</h3><p>Make handled the build in a day because the concept was clear before the first&nbsp;prompt.</p></li>
+      </ul>
     </div>
   </section>
-  <section class="section dark">
+  <section class="section paper built">
     <div class="wrap">
-      <blockquote class="pull solo rv"><p>This all turned out so amazing, sooooooooo impressed by your Make skillz and thank you so much for the hard work!!!! This is so good. Just so good.</p><cite>Client feedback</cite></blockquote>
+      <div class="sec-head rv">
+        <p class="kicker k-black">How we did it</p>
+        <h2 class="h2">Three moves, one&nbsp;direction.</h2>
+        <p class="lede">A clear idea first, then Make did the heavy&nbsp;lifting.</p>
+      </div>
+      <table class="stages moves">
+        <thead><tr><th scope="col">Move</th><th scope="col">What we did</th></tr></thead>
+        <tbody>
+          <tr class="rv"><th scope="row"><span class="n">1</span>Ideation</th><td>Brainstormed with the Figma team on how to build on the affection for Figpals. The <span class="nwh">missing-persons</span> idea gave the characters a&nbsp;story.</td></tr>
+          <tr class="rv"><th scope="row"><span class="n">2</span>AI&nbsp;build</th><td>Used Make’s <span class="nwh">prompt-to-code</span> to iterate on interactions and layouts in hours instead of&nbsp;days.</td></tr>
+          <tr class="rv"><th scope="row"><span class="n">3</span>Community</th><td>The sightings feature gave people a way to join in, which is what made it&nbsp;spread.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
   <section class="section paper next-cs">
     <div class="wrap">
-      <a class="next rv" href="case-study-fs-central.html">
+      <a class="next rv" href="case-study-o3-operating-system.html">
         <p class="kicker k-red">Next case study</p>
-        <span class="h2">Right content, right time: powering sales success with FS Central.&nbsp;<span class="arr" aria-hidden="true">→</span></span>
+        <span class="h2">Rebuilding a team while it was already running.&nbsp;<span class="arr" aria-hidden="true">→</span></span>
       </a>
       <a class="back rv" href="case-studies.html"><span class="arr" aria-hidden="true">←</span> All case studies</a>
     </div>
   </section>
 
-  <!-- SUBSCRIBE -->
   <section class="sub">
     <div class="half" aria-hidden="true"></div>
     <div class="wrap">
       <div class="col rv">
         <h2 class="h2">Occasional insights.<br> <span class="nw">No spam,</span> just the good stuff.</h2>
-        <p class="lede">On <span class="nwh">AI-enabled</span> design, leadership, and organizational transformation. The stuff I'd send a smart friend.</p>
+        <p class="lede">On <span class="nwh">AI-enabled</span> design, leadership, and organizational transformation. The stuff I'd send a smart&nbsp;friend.</p>
         <div><a class="btn btn-dark" href="https://shellerville.substack.com/" target="_blank" rel="noopener">Subscribe on Substack <span class="arr" aria-hidden="true">→</span></a></div>
         <svg class="squiggle" viewBox="0 0 1536 260" aria-hidden="true"><path fill="#000" fill-rule="evenodd" d="M0 187L28 212L56 221L180 237L225 234L269 222L305 245L364 252L420 247L476 234L528 214L584 182L616 220L675 247L719 258L784 257L858 243L921 215L961 230L1064 227L1157 204L1224 169L1266 182L1343 181L1476 110L1531 67L1534 48L1527 36L1509 35L1501 53L1439 97L1330 152L1250 147L1265 121L1261 95L1238 78L1209 76L1186 92L1178 110L1179 128L1193 152L1142 176L1042 199L978 200L947 193L961 160L960 139L942 120L911 118L884 133L873 154L875 172L892 195L810 222L722 227L642 199L614 171L612 162L661 111L677 62L674 33L665 17L646 3L617 0L590 14L573 41L571 107L578 148L528 179L467 204L410 217L359 221L306 212L337 186L347 166L346 147L337 130L306 109L284 112L248 137L240 168L250 195L199 206L131 202L51 188L19 168L7 170L0 187ZM927 148L930 155L919 175L904 158L927 148ZM302 140L316 161L282 185L271 160L302 140ZM1218 106L1234 112L1220 131L1209 118L1218 106ZM631 31L645 45L644 73L629 103L606 126L603 49L617 33L631 31Z"/></svg>
       </div>
@@ -143,6 +546,31 @@
     <span class="wordmark" aria-hidden="true">shellerville<i></i></span>
   </div>
 </footer>
+
+<script>
+  (function(){
+    var car=document.querySelector('.cbwork .car'); if(!car) return;
+    var track=car.querySelector('.track'), slides=track.querySelectorAll('.sl'), cur=car.querySelector('.count b'), n=slides.length;
+    function idx(){ return Math.round(track.scrollLeft/(slides[0].offsetWidth+24)); }
+    function go(i){ i=(i+n)%n; track.scrollTo({left:i*(slides[0].offsetWidth+24),behavior:'smooth'}); }
+    car.querySelector('.prev').addEventListener('click',function(){ go(idx()-1); });
+    car.querySelector('.next').addEventListener('click',function(){ go(idx()+1); });
+    track.addEventListener('scroll',function(){ cur.textContent=idx()+1; },{passive:true});
+    car.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){go(idx()+1);} if(e.key==='ArrowLeft'){go(idx()-1);} });
+  })();
+</script>
+<script>
+  (function(){
+    var box=document.querySelector('.film .yt'); if(!box) return;
+    box.querySelector('.play').addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+box.getAttribute('data-id')+'?autoplay=1&rel=0';
+      f.title='From idea to live'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen','');
+      box.innerHTML=''; box.appendChild(f); box.classList.add('on');
+    });
+  })();
+</script>
+
 
 </body>
 </html>
