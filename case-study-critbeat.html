@@ -374,6 +374,14 @@
 .o3 .car .count{margin:0;font:600 14px/1 var(--cond);letter-spacing:.14em;color:var(--legal)}
 .o3 .car .count b{color:var(--black)}
 @media (max-width:640px){.o3 .car .ctl button{width:44px;height:44px;font-size:18px}}
+
+/* what broke */
+.o3 .broke .h2{color:var(--red)}
+.o3 .fails{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.o3 .fails li{border-top:1px solid var(--hair);padding-top:24px;display:flex;flex-direction:column;gap:12px}
+.o3 .fails .h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15;letter-spacing:-.03em;color:var(--black)}
+.o3 .fails p{margin:0;font:400 17px/1.6 var(--font);color:var(--ink)}
+@media (max-width:800px){.o3 .fails{grid-template-columns:1fr;gap:32px}}
 </style>
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5fa124b6-4262-4143-a192-a1fdf0e2a21d"></script>
@@ -525,6 +533,22 @@
           <tr class="rv"><th scope="row">Build and&nbsp;launch</th><td>Claude Code wrote most of the product. Remotion rendered the launch&nbsp;video.</td><td>Kept the Figma file as the reference, wrote the drift list when the code wandered, and cut what did not need to ship, billing&nbsp;included.</td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="section paper broke">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker k-black">What broke</p>
+        <h2 class="h2">We show students the failures, not just the shipped&nbsp;thing.</h2>
+        <p class="lede">Every stage went wrong at least once. We kept the receipts and teach from them, because a student who only sees the finished product learns that it came out that&nbsp;way.</p>
+      </div>
+      <ul class="fails">
+        <li class="rv"><h3 class="h3">The first discovery pass was&nbsp;slop.</h3><p>Personas and journey maps that could have been for any class anywhere. We threw them out, rewrote the prompt around what we see in our own crits, and went&nbsp;again.</p></li>
+        <li class="rv"><h3 class="h3">Every screen was drawn at&nbsp;1440.</h3><p>Students check in on their phones. The validation pass caught it before a line of code, and the student flow was redesigned at phone&nbsp;width.</p></li>
+        <li class="rv"><h3 class="h3">It kept adding&nbsp;features.</h3><p>Billing, roles, settings nobody asked for. We wrote a drift list, made the shipped code the source of truth, and cut everything the class did not&nbsp;need.</p></li>
+        <li class="rv"><h3 class="h3">The beat shading read&nbsp;backwards.</h3><p>Darkest looked best when it meant worst. A peer test caught it in a minute, after the model had walked past it&nbsp;fifty&nbsp;times.</p></li>
+      </ul>
     </div>
   </section>
 
