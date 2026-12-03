@@ -314,6 +314,50 @@
 .o3 .line span{font:400 14px/1.4 var(--font);color:#a9a9a4}
 .o3 .shot2{display:block;width:100%;max-width:720px;height:auto;border:1px solid #2e2e2b;margin:0 auto}
 @media (max-width:800px){.o3 .art.big{padding:24px}.o3 .map{grid-template-columns:1fr}.o3 .map .ax.y{display:none}.o3 .map .ax.x{grid-column:1}.o3 .map .cells{grid-template-columns:1fr}.o3 .vals2{grid-template-columns:1fr}.o3 .line{grid-template-columns:1fr 1fr}.o3 .top5 li{grid-template-columns:48px 1fr}.o3 .top5 b{font-size:34px}.o3 .top5 p{font-size:18px}.o3 .art.big .sw div{height:72px}}
+
+/* ===== CritBeat: the work, how we built it, the film ===== */
+.o3 .cbwork .h2,.o3 .built .h2,.o3 .film .h2{color:var(--red)}
+.o3 .cbwork{padding-top:72px}
+.o3 .shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.o3 .shots figure{margin:0}
+.o3 .shots .win{background:#0e0e0d;border:1px solid var(--hair);overflow:hidden;aspect-ratio:16/10}
+.o3 .shots img{display:block;width:100%;height:auto}
+.o3 .shots figcaption{margin-top:10px;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal)}
+.o3 .stages{width:100%;border-collapse:collapse}
+.o3 .stages th,.o3 .stages td{text-align:left;vertical-align:top;padding:24px 32px 24px 0;border-top:1px solid var(--hair);font:400 17px/1.6 var(--font);color:var(--black)}
+.o3 .stages thead th{padding:0 32px 14px 0;border-top:0;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal)}
+.o3 .stages tbody th{font:800 26px/1.15 var(--font);letter-spacing:-.03em;width:200px}
+.o3 .stages td:nth-child(2){color:var(--ink);width:36%}
+.o3 .stages td:last-child{padding-right:0}
+.o3 .stages tbody tr:last-child > *{border-bottom:1px solid var(--hair)}
+.o3 .film .yt{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.o3 .film .yt .play{appearance:none;border:0;padding:0;margin:0;background:#000;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.o3 .film .yt .play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.o3 .film .yt .play:hover img{transform:scale(1.02)}
+.o3 .film .yt .pb{position:absolute;left:40px;bottom:40px;padding:16px 24px;background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;font:800 16px/1 var(--font);letter-spacing:-.01em;transition:transform var(--dur-fast) var(--ease-out)}
+.o3 .film .yt .play:hover .pb{transform:scale(1.08)}
+.o3 .film .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.o3 .strip{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.o3 .strip li{background:#000;overflow:hidden;aspect-ratio:16/9}
+.o3 .strip img{display:block;width:100%;height:100%;object-fit:cover}
+.o3 .quotes{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.o3 .quotes li{border-top:1px solid var(--hair);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.o3 .quotes .q{margin:0;font:800 clamp(24px,2.2vw,28px)/1.2 var(--font);letter-spacing:-.03em;color:var(--black)}
+.o3 .quotes p{margin:0;font:400 17px/1.6 var(--font);color:var(--ink)}
+@media (max-width:1000px){
+  .o3 .shots{grid-template-columns:1fr}
+  .o3 .stages,.o3 .stages thead,.o3 .stages tbody,.o3 .stages tr,.o3 .stages th,.o3 .stages td{display:block}
+  .o3 .stages thead{display:none}
+  .o3 .stages tbody th,.o3 .stages td{width:auto;padding:0;border:0}
+  .o3 .stages tbody tr{padding:24px 0;border-top:1px solid var(--hair)}
+  .o3 .stages tbody th{margin-bottom:12px}
+  .o3 .stages td + td{margin-top:12px}
+  .o3 .stages tbody tr:last-child > *{border-bottom:0}
+  .o3 .stages tbody tr:last-child{border-bottom:1px solid var(--hair)}
+  .o3 .strip{grid-template-columns:repeat(3,1fr)}
+  .o3 .quotes{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:640px){.o3 .strip{grid-template-columns:repeat(2,1fr)}.o3 .film .yt .pb{left:16px;bottom:16px;padding:12px 16px;font-size:14px}}
 </style>
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5fa124b6-4262-4143-a192-a1fdf0e2a21d"></script>
@@ -356,11 +400,11 @@
       <a class="back" href="case-studies.html"><span class="arr" aria-hidden="true">←</span> All case studies</a>
       <ul class="tags" aria-label="Topics"><li>Teaching</li><li>Product</li><li>AI</li></ul>
       <h1 class="h2">Teaching <span class="nwh">AI-driven</span> product design <span class="accent">by shipping alongside the class.</span></h1>
-      <p class="lede">CritBeat is a weekly <span class="nwh">check-in</span> for student teams that tells the teaching team who&#x27;s stuck before finals week. Trevor and I <span class="nwh">co-designed</span> and launched the AI Product Studio at ArtCenter in fall 2026. We built CritBeat over the summer before it started, so students would have a model to follow and we&#x27;d have a way to see how every team was doing.</p>
+      <p class="lede">CritBeat is a weekly <span class="nwh">check-in</span> for student teams that tells the teaching team who&#x27;s stuck before finals week. Trevor and I <span class="nwh">co-designed</span> and launched the AI Product Studio at ArtCenter in fall 2026. We built CritBeat before the course started, so students would have a model to follow and we&#x27;d have a way to see how every team was doing.</p>
       <dl class="cs-meta">
         <div><dt>Organization</dt><dd>ArtCenter College of Design, AI Product Studio</dd></div>
         <div><dt>My role</dt><dd><span class="nwh">Co-instructor</span> and <span class="nwh">co-builder</span> with Trevor Greenleaf. Research, strategy, design, build</dd></div>
-        <div><dt>Scope</dt><dd>Researched, designed and built over summer 2026. Live for the first week of class, then used all term</dd></div>
+        <div><dt>Scope</dt><dd>Researched, designed and built before the course started. Live for the first week of class, then used all term</dd></div>
       </dl>
     </div>
   </section>
@@ -378,12 +422,12 @@
         <div class="rv">
           <p class="kicker k-black">The problem</p>
           <h2 class="h3">By the time a team tells us they&#x27;re stuck, it&#x27;s finals week.</h2>
-          <p>Working in teams can be challenging for our ArtCenter students. Challenges can arise early in the term, but we sometimes don&#x27;t hear about it until there is nothing left to fix. &#x201C;Our team didn&#x27;t work well together.&#x201D; &#x201C;We didn&#x27;t really understand the assignment.&#x201D; Like many teachers, we hear things like this after the work gets graded. One instructor can&#x27;t watch eleven teams, a group grade hides who did the work, and finished work doesn&#x27;t show who&#x27;s struggling. We saw the opportunity across eleven other tools. Some wait for a meeting, others measure mood after the fact, and none of them act before the ask.</p>
+          <p>Working in teams can be challenging for our ArtCenter students. Challenges can arise earlier in the term, but we sometimes don&#x27;t hear about it until there is nothing left to fix. &#x201C;Our team didn&#x27;t work well together.&#x201D; &#x201C;We didn&#x27;t really understand the assignment.&#x201D; Like many teachers, we hear things like this after the work gets graded. One instructor can&#x27;t watch eleven teams, a group grade hides who did the work, and finished work doesn&#x27;t show who&#x27;s struggling. We saw the opportunity across eleven other tools. Some wait for a meeting, others measure mood after the fact, and none of them act before the ask.</p>
         </div>
         <div class="rv">
           <p class="kicker k-black">The solution</p>
           <h2 class="h3">One short <span class="nwh">check-in</span> a week, and a team read before every <span class="nwh">in-person</span> crit.</h2>
-          <p>Each team answers a few questions once a week: what did you deliver, how confident are you, what&#x27;s blocking you, plus the work itself. One answer covers the team, and asking for help never touches a grade. CritBeat reads the answers and the uploads, gives every team a beat for the week, and hands the teaching team one page sorted by who needs them first. The instructor still has the conversation. CritBeat prepares it.</p>
+          <p>Each team answers a few questions once a week: what did you deliver, how confident are you, what&#x27;s blocking you, plus the work itself. CritBeat reads the answers and the uploads, gives every team a beat for the week, and hands the teaching team one page sorted by who needs them first. The instructor still has the conversation. CritBeat prepares it.</p>
         </div>
       </div>
     </div>
@@ -394,10 +438,10 @@
       <div class="sec-head rv">
         <p class="kicker k-white">The results</p>
         <h2 class="h2">We walked into every crit knowing where to start.</h2>
-        <p class="lede">Our class checked in with it from week one, and every artifact from the summer build became the example for that week of the course.</p>
+        <p class="lede">Our class checked in with it from week one, and every artifact from the build became the example for that week of the course.</p>
       </div>
       <div class="stats rv">
-        <div><b>11</b><p>Teams, 22 students, checking in every week of the term on a product built for them.</p></div>
+        <div><b>11</b><p>Teams of two, checking in every week of the term on a product built for them.</p></div>
         <div><b>50</b><p>Screens walked by AI before the build. Heuristics, two personas, and trying to break it, ranked into ten changes.</p></div>
         <div><b>14</b><p>Weeks it ran, <span class="nwh">kick-off</span> to final presentation, with a finished example to point at every week.</p></div>
       </div>
@@ -410,81 +454,73 @@
       <ul class="beliefs">
         <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#eb1000" filter="url(#paper-grain)"/></svg><h3 class="h3">Stuck is information.</h3><p>Friction marks where the learning is. A team that says so early is doing the work.</p></li>
         <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#077387" filter="url(#paper-grain)"/></svg><h3 class="h3">Honesty needs low stakes.</h3><p>The moment something a student shares turns into a grade they can feel, they stop sharing.</p></li>
-        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,6 54,50 2,50" fill="#ffbe00" filter="url(#paper-grain)"/></svg><h3 class="h3">AI drives faster, but it still doesn&#x27;t get to steer.</h3><p>It mapped the market, drafted the discovery work and wrote most of the code. It also handed us junk, more than once. We stopped, reframed the problem and went again, and that habit is the main thing we teach.</p></li>
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,6 54,50 2,50" fill="#ffbe00" filter="url(#paper-grain)"/></svg><h3 class="h3">AI drives faster, but it still doesn&#x27;t get to steer.</h3><p>We built CritBeat with the same tools and the same steps we were about to teach, so every week of class had a finished example to point at.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="section paper deliv">
+  <section class="section paper cbwork">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker k-black">What I delivered</p>
-        <h2 class="h2">Things we built, then taught.</h2>
-        <p class="lede">Research + positioning, a brand + design system, a validation pass, and the shipped product. Built over the summer, then used as the example for each week of class.</p>
+        <p class="kicker k-black">The work</p>
+        <h2 class="h2">The product, as shipped.</h2>
+        <p class="lede">The lead side reads the room before every crit. The student side takes two minutes a week. The emails do the&nbsp;reminding.</p>
       </div>
+      <ul class="shots">
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-02-overview.png" alt="The lead overview: every team, every week, one beat per cell" loading="lazy"></div><figcaption>Lead · Overview</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-03-overview-team-read-open.png" alt="A team read open: the beat, the AI read, what the team wrote and uploaded" loading="lazy"></div><figcaption>Lead · Team read</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-05-precrit.png" alt="The pre-crit page: beats over time and the week’s response for one team" loading="lazy"></div><figcaption>Lead · Pre-crit</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-09-team.png" alt="A team page with the running average and the check-in history" loading="lazy"></div><figcaption>Lead · Team</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-s-01-check-in-open.png" alt="The student check-in: what you delivered, how confident you are, your work" loading="lazy"></div><figcaption>Student · Check-in</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-s-02-check-in-submitted.png" alt="A submitted check-in with the beat and the read" loading="lazy"></div><figcaption>Student · Submitted</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-e-04-check-in-open.png" alt="The reminder email that opens the week’s check-in" loading="lazy"></div><figcaption>Email · Check-in open</figcaption></figure></li>
+        <li class="rv"><figure><div class="win"><img src="images/critbeat-p-01-landing-page.png" alt="The CritBeat landing page: Steady beats stuck" loading="lazy"></div><figcaption>Landing page</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
 
-      <div class="rv">
-      <div class="tabrow" role="tablist" aria-label="What I delivered">
-        <button type="button" role="tab" id="t-d1" aria-controls="p-d1" aria-selected="true">Research</button>
-        <button type="button" role="tab" id="t-d2" aria-controls="p-d2" aria-selected="false" tabindex="-1">Brand + system</button>
-        <button type="button" role="tab" id="t-d3" aria-controls="p-d3" aria-selected="false" tabindex="-1">Validation</button>
-        <button type="button" role="tab" id="t-d4" aria-controls="p-d4" aria-selected="false" tabindex="-1">Build + launch</button>
+  <section class="section paper built">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker k-black">How we built it</p>
+        <h2 class="h2">AI handed us a first draft. Figma is where we pushed past it.</h2>
+        <p class="lede">Perplexity, Claude, ChatGPT and Claude Code each had a job. Everything they produced came back to the canvas, where Trevor and I worked it together, argued with it, and kept going past the first&nbsp;answer.</p>
       </div>
+      <table class="stages">
+        <thead><tr><th scope="col">Stage</th><th scope="col">What AI gave us</th><th scope="col">Where we took it</th></tr></thead>
+        <tbody>
+          <tr class="rv"><th scope="row">Research</th><td>Perplexity mapped eleven adjacent tools and pulled the research on why team projects go quiet: group grades hide who did the work, and finished work hides who is&nbsp;struggling.</td><td>Pinned the whole map to the canvas and read it together. None of the eleven acted before a team asked for help, so that became the&nbsp;product.</td></tr>
+          <tr class="rv"><th scope="row">Discovery</th><td>Claude drafted the personas, the journey maps, a business model and the first&nbsp;wireframes.</td><td>Rebuilt all of it in Figma against what we actually see in class. Half the persona detail went, and the <span class="nwh">check-in</span> got shorter with every&nbsp;pass.</td></tr>
+          <tr class="rv"><th scope="row">Design</th><td>ChatGPT gave us moodboards and logo&nbsp;directions.</td><td>Picked one, wrote the brief, and designed the fifty screens and the design system in Figma, where Trevor and I worked side by&nbsp;side.</td></tr>
+          <tr class="rv"><th scope="row">Validation</th><td>Claude walked all fifty screens three ways, heuristics, two personas and trying to break it, then ranked ten&nbsp;changes.</td><td>Ran the peer test on the canvas. Where the model and a person disagreed, the person won, and the fix went into Figma before any&nbsp;code.</td></tr>
+          <tr class="rv"><th scope="row">Build and launch</th><td>Claude Code wrote most of the product. Remotion rendered the&nbsp;film.</td><td>Kept the Figma file as the reference, wrote the drift list when the code wandered, and cut what did not need to ship, billing&nbsp;included.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-      <div class="panel" id="p-d1" role="tabpanel" aria-labelledby="t-d1">
-        <p class="lede">Before we built anything we looked at the eleven tools already out there for keeping an eye on teams. The ones made for teams wait until you schedule a retro. The ones that run on their own only measure how people feel, after the fact. None of them were made for a classroom, and none would tell an instructor anything until a team had already asked for help.</p>
-        <div class="art big">
-          <div class="map">
-            <div class="ax y"><span>Deep team focus</span><span>Broad mood</span></div>
-            <div class="cells">
-              <div class="cell"><p class="t">Waits for a meeting</p><p class="who">Echometer, Atlassian Team Playbook, TeamRetro</p></div>
-              <div class="cell hi"><p class="t">Acts before the ask</p><p class="who big">CritBeat</p></div>
-              <div class="cell"><p class="t">After the fact</p><p class="who">Parabol, Culture Amp</p></div>
-              <div class="cell"><p class="t">On a schedule</p><p class="who">Microsoft Viva, Officevibe</p></div>
-            </div>
-            <div class="ax x"><span>Reacts after</span><span>Acts before</span></div>
-          </div>
-        </div>
+  <section class="section white film">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker k-black">The film</p>
+        <h2 class="h2">From idea to live.</h2>
+        <p class="lede">A <span class="nwh">seven-minute</span> film we produced to promote the studio: how we approached teaching it, what four of the teams built, and what the students had to say about it&nbsp;afterward.</p>
       </div>
-      <div class="panel" id="p-d2" role="tabpanel" aria-labelledby="t-d2" hidden>
-        <p class="lede">The name came first. A beat is a pulse, a measure, and the patch a reporter walks every week, and all three fit what we wanted. From there we wrote a short brief, four values we could hold ourselves to, and a tagline that could change from week to week.</p>
-        <div class="art big">
-          <p class="tag">Steady beats <b class="cyc"><span>stuck.</span><span>silence.</span><span>surprise.</span><span>heroics.</span><span>the scramble.</span><span>a good week.</span></b></p>
-          <div class="sw"><div style="background:#111;color:#fff">Ink</div><div style="background:#ffbe00;color:#111">Yellow</div><div style="background:#ee93ac;color:#111">Pink</div><div style="background:#eb1000;color:#fff">Red</div></div>
-          <ul class="vals2">
-            <li>Evidence, not labels.</li>
-            <li>Honesty needs low stakes.</li>
-            <li>Rhythm over rescue.</li>
-            <li>The instructor has the conversation.</li>
-          </ul>
-        </div>
+      <div class="yt rv" data-id="66mf9X7X6Uo">
+        <button type="button" class="play" aria-label="Play the film From idea to live"><img src="images/critbeat-film-cover.jpg" alt="" width="1920" height="1080"><span class="pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4v16l14-8z" fill="currentColor"/></svg>Play the film · 7 min</span></button>
       </div>
-      <div class="panel" id="p-d3" role="tabpanel" aria-labelledby="t-d3" hidden>
-        <p class="lede">Before we wrote any code we had Claude go through all 50 prototype screens three ways: against the usual heuristics, as two different users, and trying to break it. It came back with ten changes, ranked. These five changed the product the most.</p>
-        <div class="art big">
-          <ol class="top5">
-            <li><b>1</b><p>Show who on the team has already answered this week, and merge instead of overwrite.</p></li>
-            <li><b>2</b><p>Design the student flow at phone width. Every screen had been drawn at 1440.</p></li>
-            <li><b>3</b><p>Sort the dashboard by who needs attention, missed and low beats first.</p></li>
-            <li><b>4</b><p>Give reminders a sent state, and escalate after two misses.</p></li>
-            <li><b>5</b><p>Explain the beat shading. Darkest read as best when it meant worst.</p></li>
-          </ol>
-        </div>
-      </div>
-      <div class="panel" id="p-d4" role="tabpanel" aria-labelledby="t-d4" hidden>
-        <p class="lede">Perplexity mapped the market, Claude did the discovery work, ChatGPT helped with visual ideation, and Claude Code shipped it to Netlify with Supabase behind it. When any of the tools gave us junk (and they sure did), we reined it in. The summer build proved a small team with AI can get to a real product, and the class shows students how to do the same without letting it drive.</p>
-        <div class="art big">
-          <ol class="line">
-            <li><b>Research</b><span>Perplexity</span></li>
-            <li><b>Discovery</b><span>Claude</span></li>
-            <li><b>Visuals</b><span>ChatGPT, Figma</span></li>
-            <li><b>Build</b><span>Claude Code, Supabase</span></li>
-            <li><b>Launch</b><span>Netlify, Remotion</span></li>
-          </ol>
-          <img class="shot2" src="images/case-critbeat-read.jpg" alt="A team read in CritBeat: week 8, beat 2 of 5, with the AI read and what the team wrote" loading="lazy">
-        </div>
-      </div>
-      </div>
+      <ul class="strip">
+        <li class="rv"><img src="images/critbeat-film-blueprint-row.png" alt="The six stages of the studio" loading="lazy"></li>
+        <li class="rv"><img src="images/critbeat-film-a-student-and-ai.png" alt="A student and AI" loading="lazy"></li>
+        <li class="rv"><img src="images/critbeat-film-design-three-options.png" alt="A hundred logo options down to three" loading="lazy"></li>
+        <li class="rv"><img src="images/critbeat-film-things-break.png" alt="When the tools break" loading="lazy"></li>
+        <li class="rv"><img src="images/critbeat-film-build-repo-and-database.png" alt="Repo and database" loading="lazy"></li>
+      </ul>
+      <ul class="quotes">
+        <li class="rv"><p class="q">Monster prompt. Really bad AI&nbsp;slop.</p><p>A student on their first discovery pass, and why they started&nbsp;over.</p></li>
+        <li class="rv"><p class="q">Don&#x27;t let AI agree with&nbsp;you.</p><p>The house rule we taught, and the one students quoted back to us&nbsp;most.</p></li>
+        <li class="rv"><p class="q">It keeps adding&nbsp;features.</p><p>What the build weeks taught every team about saying&nbsp;no.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -504,7 +540,7 @@
     <div class="wrap">
       <div class="col rv">
         <h2 class="h2">Occasional insights.<br> <span class="nw">No spam,</span> just the good stuff.</h2>
-        <p class="lede">On <span class="nwh">AI-enabled</span> design, leadership, and organizational transformation. The stuff I'd send a smart friend.</p>
+        <p class="lede">On <span class="nwh">AI-enabled</span> design, leadership, and organizational transformation. The stuff I'd send a smart&nbsp;friend.</p>
         <div><a class="btn btn-dark" href="https://shellerville.substack.com/" target="_blank" rel="noopener">Subscribe on Substack <span class="arr" aria-hidden="true">→</span></a></div>
         <svg class="squiggle" viewBox="0 0 1536 260" aria-hidden="true"><path fill="#000" fill-rule="evenodd" d="M0 187L28 212L56 221L180 237L225 234L269 222L305 245L364 252L420 247L476 234L528 214L584 182L616 220L675 247L719 258L784 257L858 243L921 215L961 230L1064 227L1157 204L1224 169L1266 182L1343 181L1476 110L1531 67L1534 48L1527 36L1509 35L1501 53L1439 97L1330 152L1250 147L1265 121L1261 95L1238 78L1209 76L1186 92L1178 110L1179 128L1193 152L1142 176L1042 199L978 200L947 193L961 160L960 139L942 120L911 118L884 133L873 154L875 172L892 195L810 222L722 227L642 199L614 171L612 162L661 111L677 62L674 33L665 17L646 3L617 0L590 14L573 41L571 107L578 148L528 179L467 204L410 217L359 221L306 212L337 186L347 166L346 147L337 130L306 109L284 112L248 137L240 168L250 195L199 206L131 202L51 188L19 168L7 170L0 187ZM927 148L930 155L919 175L904 158L927 148ZM302 140L316 161L282 185L271 160L302 140ZM1218 106L1234 112L1220 131L1209 118L1218 106ZM631 31L645 45L644 73L629 103L606 126L603 49L617 33L631 31Z"/></svg>
       </div>
@@ -523,33 +559,15 @@
 </footer>
 
 <script>
-(function(){
-  /* tabs: click + arrow keys; works for the deliverable tabs and the matrix sub-tabs */
-  Array.prototype.forEach.call(document.querySelectorAll('.o3 [role=tablist]'), function(row){
-    var tabs = Array.prototype.slice.call(row.querySelectorAll('[role=tab]'));
-    function select(tab, focus){
-      tabs.forEach(function(t){
-        var on = t === tab, p = document.getElementById(t.getAttribute('aria-controls'));
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        p.hidden = !on;
-        p.classList.toggle('on', on);
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function(tab, i){
-      tab.addEventListener('click', function(){ select(tab); });
-      tab.addEventListener('keydown', function(e){
-        var k = e.key, n = null;
-        if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-        else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if (k === 'Home') n = tabs[0];
-        else if (k === 'End') n = tabs[tabs.length - 1];
-        if (n){ e.preventDefault(); select(n, true); }
-      });
+  (function(){
+    var box=document.querySelector('.film .yt'); if(!box) return;
+    box.querySelector('.play').addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+box.getAttribute('data-id')+'?autoplay=1&rel=0';
+      f.title='From idea to live'; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen','');
+      box.innerHTML=''; box.appendChild(f); box.classList.add('on');
     });
-  });
-})();
+  })();
 </script>
 
 
