@@ -389,6 +389,14 @@
 .o3 .fails p{margin:0;font:400 17px/1.6 var(--font);color:var(--ink)}
 @media (max-width:800px){.o3 .fails{grid-template-columns:1fr;gap:32px}}
 
+/* full-bleed hero, no band */
+.cb-hero.full{background:var(--paper)}
+.cb-hero.full .wrap{max-width:none;padding:0}
+.cb-hero.full .board{border:0;background:none}
+.cb-hero.full .board .win,.cb-hero.full .board .win{max-height:none}
+.cb-hero.full img,.cb-hero.full video{display:block;width:100%;height:auto;border:0}
+.ready .cb-hero.full .board{animation:none}
+@media (max-width:640px){.cb-hero.full .board .win{max-height:none}}
 /* moves table + stats count */
 .o3 .moves th,.o3 .moves td{padding-right:48px}
 .o3 .moves tbody th{width:300px;display:flex;gap:16px;align-items:flex-start}
@@ -452,9 +460,8 @@
       </dl>
     </div>
   </section>
-  <section class="cb-hero">
+  <section class="cb-hero full">
     <div class="wrap">
-      <span class="dot d1"></span><span class="dot d2"></span>
       <figure class="board hero"><div class="win"><img src="images/case-fsbrand-hero.jpg" alt="FS Investments headquarters exterior"></div></figure>
     </div>
   </section>
