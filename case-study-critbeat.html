@@ -358,6 +358,20 @@
   .o3 .quotes{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:640px){.o3 .strip{grid-template-columns:repeat(2,1fr)}.o3 .film .yt .pb{left:16px;bottom:16px;padding:12px 16px;font-size:14px}}
+
+/* product carousel */
+.o3 .car{position:relative}
+.o3 .car .track{list-style:none;margin:0;padding:0;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.o3 .car .track::-webkit-scrollbar{display:none}
+.o3 .car .sl{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.o3 .car .sl img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--hair);background:#0e0e0d}
+.o3 .car .cap{margin:14px 0 0;font:600 13px/1.4 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal)}
+.o3 .car .ctl{display:flex;align-items:center;gap:20px;margin-top:24px}
+.o3 .car .ctl button{appearance:none;width:56px;height:56px;border:1.5px solid var(--black);background:none;color:var(--black);font:800 22px/1 var(--font);cursor:pointer;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.o3 .car .ctl button:hover{background:var(--black);color:#fff}
+.o3 .car .count{margin:0;font:600 14px/1 var(--cond);letter-spacing:.14em;color:var(--legal)}
+.o3 .car .count b{color:var(--black)}
+@media (max-width:640px){.o3 .car .ctl button{width:44px;height:44px;font-size:18px}}
 </style>
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5fa124b6-4262-4143-a192-a1fdf0e2a21d"></script>
@@ -400,11 +414,11 @@
       <a class="back" href="case-studies.html"><span class="arr" aria-hidden="true">←</span> All case studies</a>
       <ul class="tags" aria-label="Topics"><li>Teaching</li><li>Product</li><li>AI</li></ul>
       <h1 class="h2">Teaching <span class="nwh">AI-driven</span> product design <span class="accent">by shipping alongside the class.</span></h1>
-      <p class="lede">CritBeat is a weekly <span class="nwh">check-in</span> for student teams that tells the teaching team who&#x27;s stuck before finals week. Trevor and I <span class="nwh">co-designed</span> and launched the AI Product Studio at ArtCenter in fall 2026. We built CritBeat before the course started, so students would have a model to follow and we&#x27;d have a way to see how every team was doing.</p>
+      <p class="lede">CritBeat is a weekly <span class="nwh">check-in</span> for student teams that tells the teaching team who&#x27;s stuck before finals week. Trevor and I <span class="nwh">co-designed</span> and launched the AI Product Studio at ArtCenter in fall 2026. We built CritBeat before the course started, so students would have a model to follow and we&#x27;d have a way to see how every team was&nbsp;doing.</p>
       <dl class="cs-meta">
-        <div><dt>Organization</dt><dd>ArtCenter College of Design, AI Product Studio</dd></div>
-        <div><dt>My role</dt><dd><span class="nwh">Co-instructor</span> and <span class="nwh">co-builder</span> with Trevor Greenleaf. Research, strategy, design, build</dd></div>
-        <div><dt>Scope</dt><dd>Researched, designed and built before the course started. Live for the first week of class, then used all term</dd></div>
+        <div><dt>Organization</dt><dd>ArtCenter College of Design, AI Product&nbsp;Studio</dd></div>
+        <div><dt>My role</dt><dd><span class="nwh">Co-instructor</span> and <span class="nwh">co-builder</span> with Trevor Greenleaf. Research, strategy, design,&nbsp;build</dd></div>
+        <div><dt>Scope</dt><dd>Researched, designed and built before the course started. Live for the first week of class, then used all&nbsp;term</dd></div>
       </dl>
     </div>
   </section>
@@ -420,14 +434,14 @@
     <div class="wrap">
       <div class="ps">
         <div class="rv">
-          <p class="kicker k-black">The problem</p>
-          <h2 class="h3">By the time a team tells us they&#x27;re stuck, it&#x27;s finals week.</h2>
-          <p>Working in teams can be challenging for our ArtCenter students. Challenges can arise earlier in the term, but we sometimes don&#x27;t hear about it until there is nothing left to fix. &#x201C;Our team didn&#x27;t work well together.&#x201D; &#x201C;We didn&#x27;t really understand the assignment.&#x201D; Like many teachers, we hear things like this after the work gets graded. One instructor can&#x27;t watch eleven teams, a group grade hides who did the work, and finished work doesn&#x27;t show who&#x27;s struggling. We saw the opportunity across eleven other tools. Some wait for a meeting, others measure mood after the fact, and none of them act before the ask.</p>
+          <p class="kicker k-black">The&nbsp;problem</p>
+          <h2 class="h3">By the time a team tells us they&#x27;re stuck, it&#x27;s finals&nbsp;week.</h2>
+          <p>Working in teams can be challenging for our ArtCenter students. Challenges can arise earlier in the term, but we sometimes don&#x27;t hear about it until there is nothing left to fix. &#x201C;Our team didn&#x27;t work well together.&#x201D; &#x201C;We didn&#x27;t really understand the assignment.&#x201D; Like many teachers, we hear things like this after the work gets graded. One instructor can&#x27;t watch eleven teams, a group grade hides who did the work, and finished work doesn&#x27;t show who&#x27;s struggling. We saw the opportunity across eleven other tools. Some wait for a meeting, others measure mood after the fact, and none of them act before the&nbsp;ask.</p>
         </div>
         <div class="rv">
-          <p class="kicker k-black">The solution</p>
-          <h2 class="h3">One short <span class="nwh">check-in</span> a week, and a team read before every <span class="nwh">in-person</span> crit.</h2>
-          <p>Each team answers a few questions once a week: what did you deliver, how confident are you, what&#x27;s blocking you, plus the work itself. CritBeat reads the answers and the uploads, gives every team a beat for the week, and hands the teaching team one page sorted by who needs them first. The instructor still has the conversation. CritBeat prepares it.</p>
+          <p class="kicker k-black">The&nbsp;solution</p>
+          <h2 class="h3">One short <span class="nwh">check-in</span> a week, and a team read before every <span class="nwh">in-person</span>&nbsp;crit.</h2>
+          <p>Each team answers a few questions once a week: what did you deliver, how confident are you, what&#x27;s blocking you, plus the work itself. CritBeat reads the answers and the uploads, gives every team a beat for the week, and hands the teaching team one page sorted by who needs them first. The instructor still has the conversation. CritBeat prepares&nbsp;it.</p>
         </div>
       </div>
     </div>
@@ -436,25 +450,25 @@
   <section class="section dark res">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker k-white">The results</p>
-        <h2 class="h2">We walked into every crit knowing where to start.</h2>
-        <p class="lede">Our class checked in with it from week one, and every artifact from the build became the example for that week of the course.</p>
+        <p class="kicker k-white">The&nbsp;results</p>
+        <h2 class="h2">Eleven teams followed the same blueprint, and&nbsp;shipped.</h2>
+        <p class="lede">Our class checked in with CritBeat from week one. Every stage of the studio blueprint had a CritBeat artifact to point at, so students saw the method working before they used&nbsp;it.</p>
       </div>
       <div class="stats rv">
-        <div><b>11</b><p>Teams of two, checking in every week of the term on a product built for them.</p></div>
-        <div><b>50</b><p>Screens walked by AI before the build. Heuristics, two personas, and trying to break it, ranked into ten changes.</p></div>
-        <div><b>14</b><p>Weeks it ran, <span class="nwh">kick-off</span> to final presentation, with a finished example to point at every week.</p></div>
+        <div><b>11</b><p>Teams of two, each with a live product at the end of fourteen&nbsp;weeks.</p></div>
+        <div><b>4</b><p>Things every team ships: the product, a landing page, a launch video and a launch&nbsp;announcement.</p></div>
+        <div><b>6</b><p>Stages, discovery to telling the story, each one with a finished example from the CritBeat&nbsp;build.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section paper bel-sec">
     <div class="wrap">
-      <div class="sec-head rv"><p class="kicker k-black">What I believe</p></div>
+      <div class="sec-head rv"><p class="kicker k-black">What I&nbsp;believe</p></div>
       <ul class="beliefs">
-        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#eb1000" filter="url(#paper-grain)"/></svg><h3 class="h3">Stuck is information.</h3><p>Friction marks where the learning is. A team that says so early is doing the work.</p></li>
-        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#077387" filter="url(#paper-grain)"/></svg><h3 class="h3">Honesty needs low stakes.</h3><p>The moment something a student shares turns into a grade they can feel, they stop sharing.</p></li>
-        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,6 54,50 2,50" fill="#ffbe00" filter="url(#paper-grain)"/></svg><h3 class="h3">AI drives faster, but it still doesn&#x27;t get to steer.</h3><p>We built CritBeat with the same tools and the same steps we were about to teach, so every week of class had a finished example to point at.</p></li>
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#eb1000" filter="url(#paper-grain)"/></svg><h3 class="h3">Stuck is&nbsp;information.</h3><p>Friction marks where the learning is. A team that says so early is doing the&nbsp;work.</p></li>
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="#077387" filter="url(#paper-grain)"/></svg><h3 class="h3">Honesty needs low&nbsp;stakes.</h3><p>The moment something a student shares turns into a grade they can feel, they stop&nbsp;sharing.</p></li>
+        <li class="rv"><svg class="mk" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,6 54,50 2,50" fill="#ffbe00" filter="url(#paper-grain)"/></svg><h3 class="h3">AI drives faster, but it still doesn&#x27;t get to&nbsp;steer.</h3><p>We built CritBeat with the same tools and the same steps we were about to teach, so every week of class had a finished example to point&nbsp;at.</p></li>
       </ul>
     </div>
   </section>
@@ -462,28 +476,35 @@
   <section class="section paper cbwork">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker k-black">The work</p>
-        <h2 class="h2">The product, as shipped.</h2>
+        <p class="kicker k-black">The&nbsp;work</p>
+        <h2 class="h2">The product, as&nbsp;shipped.</h2>
         <p class="lede">The lead side reads the room before every crit. The student side takes two minutes a week. The emails do the&nbsp;reminding.</p>
       </div>
-      <ul class="shots">
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-02-overview.png" alt="The lead overview: every team, every week, one beat per cell" loading="lazy"></div><figcaption>Lead · Overview</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-03-overview-team-read-open.png" alt="A team read open: the beat, the AI read, what the team wrote and uploaded" loading="lazy"></div><figcaption>Lead · Team read</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-05-precrit.png" alt="The pre-crit page: beats over time and the week’s response for one team" loading="lazy"></div><figcaption>Lead · Pre-crit</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-f-09-team.png" alt="A team page with the running average and the check-in history" loading="lazy"></div><figcaption>Lead · Team</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-s-01-check-in-open.png" alt="The student check-in: what you delivered, how confident you are, your work" loading="lazy"></div><figcaption>Student · Check-in</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-s-02-check-in-submitted.png" alt="A submitted check-in with the beat and the read" loading="lazy"></div><figcaption>Student · Submitted</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-e-04-check-in-open.png" alt="The reminder email that opens the week’s check-in" loading="lazy"></div><figcaption>Email · Check-in open</figcaption></figure></li>
-        <li class="rv"><figure><div class="win"><img src="images/critbeat-p-01-landing-page.png" alt="The CritBeat landing page: Steady beats stuck" loading="lazy"></div><figcaption>Landing page</figcaption></figure></li>
-      </ul>
+      <div class="car rv" aria-roledescription="carousel" aria-label="The product, as shipped">
+        <ul class="track">
+          <li class="sl"><img src="images/critbeat-f-02-overview.png" alt="The lead overview: every team, every week, one beat per cell"><p class="cap">Lead ·&nbsp;Overview</p></li>
+          <li class="sl"><img src="images/critbeat-f-03-overview-team-read-open.png" alt="A team read open: the beat, the AI read, what the team wrote and uploaded" loading="lazy"><p class="cap">Lead · Team&nbsp;read</p></li>
+          <li class="sl"><img src="images/critbeat-f-05-precrit.png" alt="The pre-crit page: beats over time and the week’s response for one team" loading="lazy"><p class="cap">Lead ·&nbsp;Pre-crit</p></li>
+          <li class="sl"><img src="images/critbeat-f-09-team.png" alt="A team page with the running average and the check-in history" loading="lazy"><p class="cap">Lead ·&nbsp;Team</p></li>
+          <li class="sl"><img src="images/critbeat-s-01-check-in-open.png" alt="The student check-in: what you delivered, how confident you are, your work" loading="lazy"><p class="cap">Student ·&nbsp;Check-in</p></li>
+          <li class="sl"><img src="images/critbeat-s-02-check-in-submitted.png" alt="A submitted check-in with the beat and the read" loading="lazy"><p class="cap">Student ·&nbsp;Submitted</p></li>
+          <li class="sl"><img src="images/critbeat-e-04-check-in-open.png" alt="The reminder email that opens the week’s check-in" loading="lazy"><p class="cap">Email · Check-in&nbsp;open</p></li>
+          <li class="sl"><img src="images/critbeat-p-01-landing-page.png" alt="The CritBeat landing page: Steady beats stuck" loading="lazy"><p class="cap">Landing&nbsp;page</p></li>
+        </ul>
+        <div class="ctl">
+          <button type="button" class="prev" aria-label="Previous screen"><span aria-hidden="true">←</span></button>
+          <p class="count"><b>1</b> / 8</p>
+          <button type="button" class="next" aria-label="Next screen"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section paper built">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker k-black">How we built it</p>
-        <h2 class="h2">AI handed us a first draft. Figma is where we pushed past it.</h2>
+        <p class="kicker k-black">How we built&nbsp;it</p>
+        <h2 class="h2">AI handed us a first draft. Figma is where we pushed past&nbsp;it.</h2>
         <p class="lede">Perplexity, Claude, ChatGPT and Claude Code each had a job. Everything they produced came back to the canvas, where Trevor and I worked it together, argued with it, and kept going past the first&nbsp;answer.</p>
       </div>
       <table class="stages">
@@ -493,7 +514,7 @@
           <tr class="rv"><th scope="row">Discovery</th><td>Claude drafted the personas, the journey maps, a business model and the first&nbsp;wireframes.</td><td>Rebuilt all of it in Figma against what we actually see in class. Half the persona detail went, and the <span class="nwh">check-in</span> got shorter with every&nbsp;pass.</td></tr>
           <tr class="rv"><th scope="row">Design</th><td>ChatGPT gave us moodboards and logo&nbsp;directions.</td><td>Picked one, wrote the brief, and designed the fifty screens and the design system in Figma, where Trevor and I worked side by&nbsp;side.</td></tr>
           <tr class="rv"><th scope="row">Validation</th><td>Claude walked all fifty screens three ways, heuristics, two personas and trying to break it, then ranked ten&nbsp;changes.</td><td>Ran the peer test on the canvas. Where the model and a person disagreed, the person won, and the fix went into Figma before any&nbsp;code.</td></tr>
-          <tr class="rv"><th scope="row">Build and launch</th><td>Claude Code wrote most of the product. Remotion rendered the&nbsp;film.</td><td>Kept the Figma file as the reference, wrote the drift list when the code wandered, and cut what did not need to ship, billing&nbsp;included.</td></tr>
+          <tr class="rv"><th scope="row">Build and&nbsp;launch</th><td>Claude Code wrote most of the product. Remotion rendered the&nbsp;film.</td><td>Kept the Figma file as the reference, wrote the drift list when the code wandered, and cut what did not need to ship, billing&nbsp;included.</td></tr>
         </tbody>
       </table>
     </div>
@@ -502,8 +523,8 @@
   <section class="section white film">
     <div class="wrap">
       <div class="sec-head rv">
-        <p class="kicker k-black">The film</p>
-        <h2 class="h2">From idea to live.</h2>
+        <p class="kicker k-black">The&nbsp;film</p>
+        <h2 class="h2">From idea to&nbsp;live.</h2>
         <p class="lede">A <span class="nwh">seven-minute</span> film we produced to promote the studio: how we approached teaching it, what four of the teams built, and what the students had to say about it&nbsp;afterward.</p>
       </div>
       <div class="yt rv" data-id="66mf9X7X6Uo">
@@ -527,7 +548,7 @@
   <section class="section paper next-cs">
     <div class="wrap">
       <a class="next rv" href="case-study-o3-operating-system.html">
-        <p class="kicker k-red">Next case study</p>
+        <p class="kicker k-red">Next case&nbsp;study</p>
         <span class="h2">Rebuilding a team while it was already running.&nbsp;<span class="arr" aria-hidden="true">→</span></span>
       </a>
       <a class="back rv" href="case-studies.html"><span class="arr" aria-hidden="true">←</span> All case studies</a>
@@ -558,6 +579,18 @@
   </div>
 </footer>
 
+<script>
+  (function(){
+    var car=document.querySelector('.cbwork .car'); if(!car) return;
+    var track=car.querySelector('.track'), slides=track.querySelectorAll('.sl'), cur=car.querySelector('.count b'), n=slides.length;
+    function idx(){ return Math.round(track.scrollLeft/(slides[0].offsetWidth+24)); }
+    function go(i){ i=(i+n)%n; track.scrollTo({left:i*(slides[0].offsetWidth+24),behavior:'smooth'}); }
+    car.querySelector('.prev').addEventListener('click',function(){ go(idx()-1); });
+    car.querySelector('.next').addEventListener('click',function(){ go(idx()+1); });
+    track.addEventListener('scroll',function(){ cur.textContent=idx()+1; },{passive:true});
+    car.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){go(idx()+1);} if(e.key==='ArrowLeft'){go(idx()-1);} });
+  })();
+</script>
 <script>
   (function(){
     var box=document.querySelector('.film .yt'); if(!box) return;
