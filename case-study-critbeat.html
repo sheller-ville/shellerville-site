@@ -250,6 +250,8 @@
 .o3 .pair{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
 .cb-hero .board{border-color:rgba(255,255,255,.12);border-bottom:0}
 .cb-hero .board .win{max-height:684px}
+.cb-hero .launch{display:block;width:100%;height:auto;background:#000}
+@media (prefers-reduced-motion:reduce){.cb-hero .launch{display:none}.cb-hero .win::after{content:"";display:block;width:100%;aspect-ratio:2880/1669;background:url(images/case-critbeat-hero.jpg) center/cover}}
 .ready .cb-hero .board{animation:heroUp .9s var(--ease-out) .1s both}
 .ready .cb-hero .d1{animation:dotIn .9s var(--ease-out) .3s both}
 .ready .cb-hero .d2{animation:dotIn .9s var(--ease-out) .45s both}
@@ -423,10 +425,16 @@
     </div>
   </section>
 
-  <section class="cb-hero" aria-hidden="true">
+  <section class="cb-hero">
     <div class="wrap">
       <span class="dot d1"></span><span class="dot d2"></span>
-      <figure class="board hero"><div class="win"><img src="images/case-critbeat-hero.jpg" alt=""></div></figure>
+      <figure class="board hero"><div class="win">
+        <video class="launch" autoplay muted loop playsinline preload="metadata" poster="images/case-critbeat-hero.jpg" aria-label="CritBeat launch video: a short check-in, one answer per team, so you walk into crit knowing where to start">
+          <source src="images/case-critbeat-launch.webm" type="video/webm">
+          <source src="images/case-critbeat-launch.mp4" type="video/mp4">
+          <img src="images/case-critbeat-hero.jpg" alt="">
+        </video>
+      </div></figure>
     </div>
   </section>
 
@@ -514,7 +522,7 @@
           <tr class="rv"><th scope="row">Discovery</th><td>Claude drafted the personas, the journey maps, a business model and the first&nbsp;wireframes.</td><td>Rebuilt all of it in Figma against what we actually see in class. Half the persona detail went, and the <span class="nwh">check-in</span> got shorter with every&nbsp;pass.</td></tr>
           <tr class="rv"><th scope="row">Design</th><td>ChatGPT gave us moodboards and logo&nbsp;directions.</td><td>Picked one, wrote the brief, and designed the fifty screens and the design system in Figma, where Trevor and I worked side by&nbsp;side.</td></tr>
           <tr class="rv"><th scope="row">Validation</th><td>Claude walked all fifty screens three ways, heuristics, two personas and trying to break it, then ranked ten&nbsp;changes.</td><td>Ran the peer test on the canvas. Where the model and a person disagreed, the person won, and the fix went into Figma before any&nbsp;code.</td></tr>
-          <tr class="rv"><th scope="row">Build and&nbsp;launch</th><td>Claude Code wrote most of the product. Remotion rendered the&nbsp;film.</td><td>Kept the Figma file as the reference, wrote the drift list when the code wandered, and cut what did not need to ship, billing&nbsp;included.</td></tr>
+          <tr class="rv"><th scope="row">Build and&nbsp;launch</th><td>Claude Code wrote most of the product. Remotion rendered the launch&nbsp;video.</td><td>Kept the Figma file as the reference, wrote the drift list when the code wandered, and cut what did not need to ship, billing&nbsp;included.</td></tr>
         </tbody>
       </table>
     </div>
