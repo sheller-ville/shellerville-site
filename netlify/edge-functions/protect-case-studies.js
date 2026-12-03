@@ -1,5 +1,7 @@
 export const config = {
   path: [
+    "/case-study-critbeat",
+    "/case-study-critbeat.html",
     "/case-study-climate-vision",
     "/case-study-climate-vision.html",
     "/case-study-figpals",
