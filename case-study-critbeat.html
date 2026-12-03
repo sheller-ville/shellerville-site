@@ -240,7 +240,11 @@
 /* artifact boards */
 .o3 .board{margin:0;background:#181817;border:1px solid #2e2e2b;position:relative}
 .o3 .board img{display:block;width:100%;height:auto}
-.o3 .board .win{max-height:720px;overflow:auto;scrollbar-width:thin;scrollbar-color:#444442 #181817}
+.o3 .board .win{max-height:720px;overflow:hidden;position:relative}
+.o3 .board.pan .win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(24,24,23,0),#181817)}
+.o3 .board.open .win{max-height:none}.o3 .board.open .win::after{display:none}
+.o3 .board .more{appearance:none;border:0;background:var(--yellow);color:var(--black);font:800 14px/1 var(--font);padding:12px 16px;cursor:pointer;position:absolute;right:16px;top:660px;z-index:1}
+.o3 .board.open .more{position:static;margin:16px}
 .o3 .board.tall .win{max-height:720px}
 .o3 .board figcaption{font:600 11.5px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#787873;padding:14px 16px;border-top:1px solid #2e2e2b}
 .o3 .pair{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
@@ -252,8 +256,31 @@
 @keyframes heroUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes dotIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @media (max-width:1000px){.o3 .pair{grid-template-columns:1fr}}
-@media (max-width:640px){.o3 .board .win,.cb-hero .board .win{max-height:460px}}
+@media (max-width:640px){.o3 .board .win,.cb-hero .board .win{max-height:460px}.o3 .board .more{top:400px}}
 @media (prefers-reduced-motion:reduce){.ready .cb-hero .board,.ready .cb-hero .d1,.ready .cb-hero .d2{animation:none}}
+
+.o3 .finds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.o3 .finds div{background:#0e0e0d;padding:18px}
+.o3 .finds b{font:800 40px/1 var(--font);letter-spacing:-.04em;color:var(--yellow);display:block}
+.o3 .finds b small{font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#787873}
+.o3 .finds p{margin:8px 0 0;font:400 13px/1.4 var(--font);color:#d1d1c9}
+.o3 .brand .spec{font:400 13px/1.5 var(--font);color:#a9a9a4;margin:18px 0 0}
+.o3 .tag .cyc{position:relative;display:block;height:1.15em;color:var(--yellow)}
+.o3 .tag .cyc span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:cyc 12s linear infinite}
+.o3 .tag .cyc span:nth-child(1){animation-delay:0s}.o3 .tag .cyc span:nth-child(2){animation-delay:2s}.o3 .tag .cyc span:nth-child(3){animation-delay:4s}.o3 .tag .cyc span:nth-child(4){animation-delay:6s}.o3 .tag .cyc span:nth-child(5){animation-delay:8s}.o3 .tag .cyc span:nth-child(6){animation-delay:10s}
+@keyframes cyc{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:none}15%{opacity:1;transform:none}19%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}
+.o3 .passes{display:flex;gap:18px;margin:0 0 18px;font:600 11px/1.4 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#a9a9a4}
+.o3 .passes i,.o3 .hit i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.o3 ol.rank{list-style:none;margin:0;padding:0}
+.o3 ol.rank li{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:start;padding:12px 0;border-top:1px solid #242422}
+.o3 ol.rank .n{font:800 20px/1.2 var(--font);color:var(--yellow)}
+.o3 ol.rank p{margin:0;font:400 14px/1.45 var(--font);color:#d1d1c9}
+.o3 .hit{white-space:nowrap;padding-top:4px}
+.o3 .steps2{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:14px;font:400 14px/1.5 var(--font);color:#d1d1c9}
+.o3 .steps2 li b{color:var(--paper)}
+.o3 .stack img{width:100%;height:auto;display:block;border:1px solid #2e2e2b}
+@media (max-width:640px){.o3 .finds{grid-template-columns:1fr}.o3 .tag .cyc{height:1.2em}}
+@media (prefers-reduced-motion:reduce){.o3 .tag .cyc span{animation:none}.o3 .tag .cyc span:first-child{opacity:1}}
 </style>
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5fa124b6-4262-4143-a192-a1fdf0e2a21d"></script>
@@ -308,7 +335,7 @@
   <section class="cb-hero" aria-hidden="true">
     <div class="wrap">
       <span class="dot d1"></span><span class="dot d2"></span>
-      <figure class="board pan hero" data-pan="40"><div class="win"><img src="images/case-critbeat-hero.png" alt=""></div></figure>
+      <figure class="board hero"><div class="win"><img src="images/case-critbeat-hero.jpg" alt=""></div></figure>
     </div>
   </section>
 
@@ -373,21 +400,77 @@
 
       <div class="panel" id="p-d1" role="tabpanel" aria-labelledby="t-d1">
         <p class="lede">Eleven tools, and not one of them acted before a team asked for help. That was the gap.</p>
-        <figure class="board still"><img src="images/case-critbeat-map.png" alt="Positioning map: deep team focus versus broad mood, reacts after versus acts before. CritBeat sits alone in acts before the ask." loading="lazy"><figcaption>Week 2 · landscape and positioning map</figcaption></figure>
+        <div class="art">
+          <span class="cap">Week 2 / landscape and positioning map</span>
+          <div class="pos">
+            <span></span><span class="ax top">Reacts after</span><span class="ax top">Acts before</span>
+            <span class="ax side">Deep team focus</span>
+            <div class="cell"><p class="t">Waits for a meeting</p><ul class="tools"><li>Echometer</li><li>Atlassian Team Playbook</li><li>TeamRetro</li></ul></div>
+            <div class="cell hi"><p class="t">Acts before the ask</p><ul class="tools"><li>CritBeat</li></ul></div>
+            <span class="ax side">Broad mood</span>
+            <div class="cell"><p class="t">After the fact</p><ul class="tools"><li>Parabol</li><li>Culture Amp</li></ul></div>
+            <div class="cell"><p class="t">On a schedule</p><ul class="tools"><li>Microsoft Viva</li><li>Officevibe</li></ul></div>
+          </div>
+          <div class="finds">
+            <div><b>0<small> of 7</small></b><p>route help to the instructor</p></div>
+            <div><b>0<small> of 7</small></b><p>are built for student teams</p></div>
+            <div><b>4<small> of 7</small></b><p>spot a team at risk, partly</p></div>
+          </div>
+        </div>
       </div>
       <div class="panel" id="p-d2" role="tabpanel" aria-labelledby="t-d2" hidden>
         <p class="lede">A beat is a pulse, a measure, and a reporter&#x27;s patch. All three are true here. The brief set the vision, the values and the tone, and the tagline system gave us a line for every week.</p>
-        <figure class="board pan" data-pan="26"><div class="win"><img src="images/case-critbeat-brief.png" alt="CritBeat brand brief: overview, vision, mission, values, tone and the Steady beats tagline system" loading="lazy"></div><figcaption>Week 5 · brand brief</figcaption></figure>
+        <div class="art">
+          <span class="cap">Weeks 5 to 8 / brand brief, identity, design system</span>
+          <div class="brand">
+            <div>
+              <p class="tag">Steady beats <b class="cyc"><span>stuck.</span><span>silence.</span><span>surprise.</span><span>heroics.</span><span>the scramble.</span><span>a good week.</span></b></p>
+              <div class="sw"><div style="background:#111;color:#fff">Ink</div><div style="background:#ffbe00;color:#111">Yellow</div><div style="background:#ee93ac;color:#111">Pink</div><div style="background:#eb1000;color:#fff">Red</div></div>
+              <p class="spec">Figtree, two weights. Square corners. Round beat dots: ink for submitted, pink for low, red for missed.</p>
+            </div>
+            <ul>
+              <li><b>Evidence, not labels.</b> Show the missed milestone.</li>
+              <li><b>Honesty needs low stakes.</b> Nothing a student shares becomes a grade they can feel.</li>
+              <li><b>Rhythm over rescue.</b> A light weekly beat catches what a heroic intervention misses. Small, steady, boring on purpose.</li>
+              <li><b>The instructor has the conversation.</b> CritBeat prepares the read.</li>
+              <li><b>Tone.</b> To students, warm and brief. To instructors, candid and concrete, like a good TA&#x27;s <span class="nwh">pre-crit</span> briefing.</li>
+            </ul>
+          </div>
+        </div>
       </div>
       <div class="panel" id="p-d3" role="tabpanel" aria-labelledby="t-d3" hidden>
         <p class="lede">Before building, Claude walked all 50 screens three ways: heuristics, two personas, and trying to break it. That produced a ranked list of ten changes, and the rule we gave students for their own validation: AI finds structure, people find confusion, and where they disagree, the person wins.</p>
-        <figure class="board pan" data-pan="60"><div class="win"><img src="images/case-critbeat-validation.png" alt="AI validation findings: heuristic pass, persona pass, breaking it, and the ten changes most worth making" loading="lazy"></div><figcaption>Week 7 · AI validation findings, three passes and a ranked list</figcaption></figure>
+        <div class="art">
+          <span class="cap">Week 7 / the ten changes most worth making</span>
+          <div class="passes"><span><i style="background:var(--yellow)"></i>Heuristics</span><span><i style="background:var(--pink)"></i>Personas</span><span><i style="background:var(--red)"></i>Broke it</span></div>
+          <ol class="rank">
+            <li><span class="n">1</span><p>Show who has and hasn&#x27;t answered this week on the student <span class="nwh">check-in</span>, and merge instead of overwrite.</p><span class="hit"><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i><i style="background:var(--red)"></i></span></li>
+            <li><span class="n">2</span><p>Design the student flow at phone width with <span class="nwh">camera-roll</span> upload. Every student screen was 1440 wide.</p><span class="hit"><i style="background:var(--pink)"></i></span></li>
+            <li><span class="n">3</span><p>&#x201C;Needs attention&#x201D; sort and filter on the course dashboard, missed and low beats on top.</p><span class="hit"><i style="background:var(--pink)"></i></span></li>
+            <li><span class="n">4</span><p>Reminder sent state, and escalation after two misses with members listed in the panel.</p><span class="hit"><i style="background:var(--pink)"></i><i style="background:var(--red)"></i></span></li>
+            <li><span class="n">5</span><p>Legend for beat cell shading. Darkest read as best when it meant worst.</p><span class="hit"><i style="background:var(--yellow)"></i></span></li>
+            <li><span class="n">6</span><p><span class="nwh">Required-field</span> prevention on submit, and edit until close.</p><span class="hit"><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i></span></li>
+            <li><span class="n">7</span><p>&#x201C;7 of 12 in&#x201D; on every open <span class="nwh">check-in</span>, with a <span class="nwh">who-is-missing</span> list.</p><span class="hit"><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i></span></li>
+            <li><span class="n">8</span><p>Offline draft save on the <span class="nwh">check-in</span>.</p><span class="hit"><i style="background:var(--red)"></i></span></li>
+            <li><span class="n">9</span><p>Confirm on team delete, and a warning when editing questions <span class="nwh">mid-term</span>.</p><span class="hit"><i style="background:var(--yellow)"></i><i style="background:var(--red)"></i></span></li>
+            <li><span class="n">10</span><p>Student <span class="nwh">first-week</span> and <span class="nwh">joined-late</span> states on the team page.</p><span class="hit"><i style="background:var(--red)"></i></span></li>
+          </ol>
+        </div>
       </div>
       <div class="panel" id="p-d4" role="tabpanel" aria-labelledby="t-d4" hidden>
         <p class="lede">Perplexity mapped the market, Claude did the discovery work, ChatGPT helped with visual ideation, and Claude Code shipped it to Netlify with Supabase behind it. When any of the tools gave us junk (and they sure did), we reined it in. The summer build proved a small team with AI can get to a real product, and the class shows students how to do the same without letting it drive.</p>
-        <div class="pair">
-          <figure class="board still"><img src="images/case-critbeat-overview.png" alt="CritBeat course overview: nine teams across ten weeks of beats, with the week 8 team read open" loading="lazy"><figcaption>The lead&#x27;s overview, with a team read open</figcaption></figure>
-          <figure class="board pan tall" data-pan="18"><div class="win"><img src="images/case-critbeat-checkin.png" alt="CritBeat email: this week's check-in is open, with the questions and a check in now button" loading="lazy"></div><figcaption>The weekly <span class="nwh">check-in</span> email</figcaption></figure>
+        <div class="art">
+          <span class="cap">Summer 2026 / research, discovery, design, build, launch</span>
+          <div class="stack">
+            <ol class="steps2">
+              <li><b>Homework first.</b> Perplexity mapped eleven tools and the research on team projects. None did what we wanted, so we kept going.</li>
+              <li><b>Discovery in Claude.</b> Personas, journey maps, the business model, wireframes. ChatGPT for moodboards and logos. We reined both in.</li>
+              <li><b>Junk, more than once.</b> When a tool handed us nonsense we stopped, reframed the problem and started again.</li>
+              <li><b>Shipped with Claude Code.</b> GitHub and Netlify put critbeat.com live. Supabase holds the <span class="nwh">check-ins</span>. The AI runs on your own key, $20 a month after a free first term.</li>
+              <li><b>Then the term started.</b> Every artifact became that week&#x27;s example for the class: brief, emails, landing page, launch post, walkthrough. Their launches are next.</li>
+            </ol>
+            <img src="images/case-critbeat-read.jpg" alt="A team read in CritBeat: week 8, beat 2 of 5, with the AI read and what the team wrote" loading="lazy">
+          </div>
         </div>
       </div>
       </div>
@@ -458,35 +541,6 @@
 })();
 </script>
 
-<script>
-(function(){
-  /* boards drift upward on their own; hover, touch or a manual scroll pauses them */
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  Array.prototype.forEach.call(document.querySelectorAll('.o3 .board.pan'), function(fig){
-    var win = fig.querySelector('.win'), secs = +fig.getAttribute('data-pan') || 30, raf = null, t0 = null, paused = false, done = false, started = false;
-    function run(ts){
-      if (paused || done) { raf = null; return; }
-      if (!t0) t0 = ts;
-      var max = win.scrollHeight - win.clientHeight, k = Math.min(1, (ts - t0) / (secs * 1000));
-      win.scrollTop = max * (k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2);
-      if (k >= 1) { done = true; raf = null; return; }
-      raf = requestAnimationFrame(run);
-    }
-    function start(){ if (started || reduce) return; started = true; raf = requestAnimationFrame(run); }
-    function pause(){ paused = true; if (raf) { cancelAnimationFrame(raf); raf = null; } }
-    function resume(){ if (!paused || done) return; paused = false; t0 = null; var max = win.scrollHeight - win.clientHeight; /* restart from where we are */
-      var k = max ? win.scrollTop / max : 1; t0 = performance.now() - k * secs * 1000; raf = requestAnimationFrame(run); }
-    fig.addEventListener('pointerenter', pause); fig.addEventListener('pointerleave', resume);
-    win.addEventListener('wheel', function(){ pause(); done = true; }, { passive: true });
-    win.addEventListener('touchstart', function(){ pause(); done = true; }, { passive: true });
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && fig.offsetParent) { start(); io.disconnect(); } }); }, { threshold: .4 });
-      io.observe(fig);
-      /* tab panels start hidden; re-check when they appear */
-      var panel = fig.closest('.panel'); if (panel) new MutationObserver(function(){ if (!panel.hidden) { win.scrollTop = 0; started = false; done = false; paused = false; t0 = null; start(); } }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-    } else start();
-  });
-})();
-</script>
+
 </body>
 </html>
