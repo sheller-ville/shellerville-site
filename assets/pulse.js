@@ -173,24 +173,31 @@
       grabs.forEach(function (o) { o.el.style.transition = 'none'; });
       scatter(1); label = function () {};
       setTimeout(function () { grabs.forEach(function (o) { o.el.style.transition = ''; }); tidy(); }, 1300);
-      // the headline and the three links in the lede each throw the shapes a different way
-      var throws = [[0.5, 1], [0.6, 2], [0.6, 3], [0.6, 4]];
-      var toss = function (amp, seed) { // same shape of mess every time for the same trigger, so it feels designed, not random
-        var vb = svg.viewBox.baseVal, w = vb.width || 600, h = vb.height || 700, k = seed * 7919;
-        var rnd = function () { k = (k * 9301 + 49297) % 233280; return k / 233280; };
+      // hover a link in the lede and the hero previews that page: its background, its palette, a calm shift of the shapes
+      var previews = {
+        leading:  { bg: '#077387', ink: ['#FFBE00', '#FAFAF8', '#1E1E1E', '#FFBE00', '#1E1E1E', '#FAFAF8'], shift: [[-30, 40, -6], [20, -30, 4], [-40, 20, 3], [30, 30, -5], [-20, -40, 8], [15, 10, 0]] },
+        teaching: { bg: '#198F51', ink: ['#FFBE00', '#1B1B1B', '#EB1000', '#FFBE00', '#1B1B1B', '#1B1B1B'], shift: [[30, -30, 5], [-20, 40, -4], [40, -20, -3], [-30, -30, 6], [20, 40, -8], [-15, 10, 0]], dark: true },
+        thinking: { bg: '#000000', ink: ['#FFBE00', '#EE93AC', '#EB1000', '#FFFFFF', '#EB1000', '#FFFFFF'], shift: [[-25, -35, 4], [25, 25, -5], [-35, 30, 3], [35, -25, -6], [-15, 35, 7], [15, -10, 0]] }
+      };
+      var lede = hero.querySelector('.lede'), ledeColor = lede ? lede.style.color : '';
+      var preview = function (key) {
+        var pv = previews[key]; if (!pv) return;
+        hero.setAttribute('data-preview', key); hero.style.background = pv.bg;
+        if (lede) lede.style.color = pv.dark ? '#000' : ledeColor;
         grabs.forEach(function (o, i) {
           o.el.style.transitionDelay = (i * 0.04) + 's';
-          o.x = Math.round((rnd() * 0.7 - 0.55) * w * amp); o.y = Math.round((rnd() * 0.5 - 0.32) * h * amp);
-          o.r = Math.round((rnd() * 70 - 35) * amp * 2); put(o);
+          var sh = pv.shift[i % pv.shift.length]; o.x = sh[0]; o.y = sh[1]; o.r = sh[2]; put(o);
+          o.paint.forEach(function (p) { if (p[1] !== 'none' && p[1] !== '#000' && p[1] !== '#000000') p[0].setAttribute('fill', pv.ink[i % pv.ink.length]); });
         });
         messy = true;
       };
+      var unpreview = function () { hero.removeAttribute('data-preview'); hero.style.background = ''; if (lede) lede.style.color = ledeColor; tidy(); };
       if (fine) {
-        var triggers = [hero.querySelector('.display')].concat(Array.prototype.slice.call(hero.querySelectorAll('.lede .peek')));
-        triggers.forEach(function (t, i) {
-          if (!t) return;
-          t.addEventListener('mouseenter', function () { if (!dragged) toss(throws[i][0], throws[i][1]); });
-          t.addEventListener('mouseleave', function () { if (!dragged) tidy(); });
+        var keys = ['leading', 'teaching', 'thinking'];
+        Array.prototype.forEach.call(hero.querySelectorAll('.lede .peek'), function (t, i) {
+          var key = (t.getAttribute('href') || '').replace('.html', '') || keys[i];
+          t.addEventListener('mouseenter', function () { if (!dragged) preview(key); });
+          t.addEventListener('mouseleave', function () { if (!dragged) unpreview(); });
         });
       }
       hero.addEventListener('pointerup', function (e) { if (e.target.closest && e.target.closest('.grab')) dragged = true; });
