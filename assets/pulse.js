@@ -179,14 +179,13 @@
         if (lede) lede.style.color = pv.dark ? '#000' : ledeColor;
       };
       var unpreview = function () { hero.removeAttribute('data-preview'); hero.style.background = ''; if (lede) lede.style.color = ledeColor; };
-      if (fine) {
-        var keys = ['leading', 'teaching', 'thinking'];
-        Array.prototype.forEach.call(hero.querySelectorAll('.lede .peek'), function (t, i) {
-          var key = (t.getAttribute('href') || '').replace('.html', '') || keys[i];
-          t.addEventListener('mouseenter', function () { if (!dragged) preview(key); });
-          t.addEventListener('mouseleave', function () { if (!dragged) unpreview(); });
-        });
-      }
+      var keys = ['leading', 'teaching', 'thinking'];
+      Array.prototype.forEach.call(hero.querySelectorAll('.lede .peek'), function (t, i) {
+        var key = (t.getAttribute('href') || '').replace('.html', '') || keys[i];
+        t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; if (!dragged) preview(key); });
+        t.addEventListener('pointerleave', function () { if (!dragged) unpreview(); });
+        t.addEventListener('focus', function () { preview(key); }); t.addEventListener('blur', unpreview);
+      });
       hero.addEventListener('pointerup', function (e) { if (e.target.closest && e.target.closest('.grab')) dragged = true; });
     }
 
