@@ -713,6 +713,7 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .mess:hover{transform:translateY(-2px) rotate(-2deg)}
 .mess:active{transform:scale(.95)}
 .mess svg{width:14px;height:14px}
+.hero[data-settle] .play-bar{display:none}
 .play-hint{display:none;position:absolute;right:28px;top:66px;z-index:3;margin:0;max-width:210px;text-align:right;font:600 13px/1.4 var(--font);color:var(--on-dark);pointer-events:none}
 @media (max-width:900px){.play-hint{display:none}}
 @media (max-width:640px){.mess{right:20px;top:14px}}

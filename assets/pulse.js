@@ -150,19 +150,36 @@
       });
       pick(null); messy = false; label();
     };
-    btn.addEventListener('click', function () {
-      busy();
-      if (messy) { tidy(); return; }
-      var vb = svg.viewBox.baseVal, w = vb.width || 600, h = vb.height || 700;
+    var scatter = function (amp) { // amp 1 = the full mess, smaller = a nudge
+      var vb = svg.viewBox.baseVal, w = vb.width || 600, h = vb.height || 700; amp = amp || 1;
       grabs.forEach(function (o, i) {
         o.el.style.transitionDelay = (i * 0.05) + 's';
-        o.x = Math.round((Math.random() * 0.7 - 0.55) * w);
-        o.y = Math.round((Math.random() * 0.5 - 0.32) * h);
-        o.r = [-90, 0, 90, 180][Math.floor(Math.random() * 4)] + Math.round(Math.random() * 30 - 15);
+        o.x = Math.round((Math.random() * 0.7 - 0.55) * w * amp);
+        o.y = Math.round((Math.random() * 0.5 - 0.32) * h * amp);
+        o.r = (amp >= 1 ? [-90, 0, 90, 180][Math.floor(Math.random() * 4)] : 0) + Math.round((Math.random() * 30 - 15) * amp);
         put(o);
       });
       messy = true; label(); follow();
+    };
+    btn.addEventListener('click', function () {
+      busy();
+      if (messy) { tidy(); return; }
+      scatter(1);
     });
+    // the settling hero: the shapes load as a mess and find their places as the headline lands.
+    // hover the headline and they drift; leave and they settle again. a drag turns the drift off, the mess is yours then.
+    if (hero.hasAttribute('data-settle')) {
+      var dragged = false;
+      grabs.forEach(function (o) { o.el.style.transition = 'none'; });
+      scatter(1); label = function () {};
+      setTimeout(function () { grabs.forEach(function (o) { o.el.style.transition = ''; }); tidy(); }, 900);
+      var head = hero.querySelector('.display');
+      if (head && fine) {
+        head.addEventListener('mouseenter', function () { if (!dragged) scatter(0.22); });
+        head.addEventListener('mouseleave', function () { if (!dragged) tidy(); });
+      }
+      hero.addEventListener('pointerup', function (e) { if (e.target.closest && e.target.closest('.grab')) dragged = true; });
+    }
 
     if (fine) {
       svg.classList.add('playable');
