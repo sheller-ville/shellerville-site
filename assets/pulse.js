@@ -172,11 +172,26 @@
       var dragged = false;
       grabs.forEach(function (o) { o.el.style.transition = 'none'; });
       scatter(1); label = function () {};
-      setTimeout(function () { grabs.forEach(function (o) { o.el.style.transition = ''; }); tidy(); }, 900);
-      var head = hero.querySelector('.display');
-      if (head && fine) {
-        head.addEventListener('mouseenter', function () { if (!dragged) scatter(0.22); });
-        head.addEventListener('mouseleave', function () { if (!dragged) tidy(); });
+      setTimeout(function () { grabs.forEach(function (o) { o.el.style.transition = ''; }); tidy(); }, 1300);
+      // the headline and the three links in the lede each throw the shapes a different way
+      var throws = [[0.5, 1], [0.6, 2], [0.6, 3], [0.6, 4]];
+      var toss = function (amp, seed) { // same shape of mess every time for the same trigger, so it feels designed, not random
+        var vb = svg.viewBox.baseVal, w = vb.width || 600, h = vb.height || 700, k = seed * 7919;
+        var rnd = function () { k = (k * 9301 + 49297) % 233280; return k / 233280; };
+        grabs.forEach(function (o, i) {
+          o.el.style.transitionDelay = (i * 0.04) + 's';
+          o.x = Math.round((rnd() * 0.7 - 0.55) * w * amp); o.y = Math.round((rnd() * 0.5 - 0.32) * h * amp);
+          o.r = Math.round((rnd() * 70 - 35) * amp * 2); put(o);
+        });
+        messy = true;
+      };
+      if (fine) {
+        var triggers = [hero.querySelector('.display')].concat(Array.prototype.slice.call(hero.querySelectorAll('.lede .peek')));
+        triggers.forEach(function (t, i) {
+          if (!t) return;
+          t.addEventListener('mouseenter', function () { if (!dragged) toss(throws[i][0], throws[i][1]); });
+          t.addEventListener('mouseleave', function () { if (!dragged) tidy(); });
+        });
       }
       hero.addEventListener('pointerup', function (e) { if (e.target.closest && e.target.closest('.grab')) dragged = true; });
     }
