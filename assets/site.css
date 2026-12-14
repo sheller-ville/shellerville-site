@@ -715,6 +715,10 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .mess svg{width:14px;height:14px}
 .hero[data-settle] .play-bar{display:none}
 .hero[data-settle]{transition:background .6s var(--ease-out)}
+.hero[data-settle] .hero-art{transition:opacity .5s var(--ease-out)}
+.hero[data-settle] .hero-art.alt{opacity:0;pointer-events:none}
+.hero[data-preview] .hero-art.home{opacity:0}
+.hero[data-preview="leading"] .hero-art.alt[data-alt="leading"],.hero[data-preview="teaching"] .hero-art.alt[data-alt="teaching"],.hero[data-preview="thinking"] .hero-art.alt[data-alt="thinking"]{opacity:1}
 .hero[data-settle] .grab [fill]{transition:fill .6s var(--ease-out)}
 .hero[data-settle] .display .accent,.hero[data-settle] .btn-red{transition:color .6s var(--ease-out),background .6s var(--ease-out),border-color .6s var(--ease-out)}
 .hero[data-preview="leading"] .display .accent{color:var(--yellow)}

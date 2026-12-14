@@ -171,24 +171,14 @@
       var dragged = false;
       label = function () {};
       // hover a link in the lede and the hero previews that page: its background, its palette, a calm shift of the shapes
-      var previews = {
-        leading:  { bg: '#077387', ink: ['#FFBE00', '#FAFAF8', '#1E1E1E', '#FFBE00', '#1E1E1E', '#FAFAF8'], shift: [[-30, 40, -6], [20, -30, 4], [-40, 20, 3], [30, 30, -5], [-20, -40, 8], [15, 10, 0]] },
-        teaching: { bg: '#198F51', ink: ['#FFBE00', '#1B1B1B', '#EB1000', '#FFBE00', '#1B1B1B', '#1B1B1B'], shift: [[30, -30, 5], [-20, 40, -4], [40, -20, -3], [-30, -30, 6], [20, 40, -8], [-15, 10, 0]], dark: true },
-        thinking: { bg: '#000000', ink: ['#FFBE00', '#EE93AC', '#EB1000', '#FFFFFF', '#EB1000', '#FFFFFF'], shift: [[-25, -35, 4], [25, 25, -5], [-35, 30, 3], [35, -25, -6], [-15, 35, 7], [15, -10, 0]] }
-      };
+      var previews = { leading: { bg: '#077387' }, teaching: { bg: '#198F51', dark: true }, thinking: { bg: '#000000' } };
       var lede = hero.querySelector('.lede'), ledeColor = lede ? lede.style.color : '';
-      var preview = function (key) {
+      var preview = function (key) { // the hero becomes that page: its background and its own art fade in over the home art
         var pv = previews[key]; if (!pv) return;
         hero.setAttribute('data-preview', key); hero.style.background = pv.bg;
         if (lede) lede.style.color = pv.dark ? '#000' : ledeColor;
-        grabs.forEach(function (o, i) {
-          o.el.style.transitionDelay = (i * 0.04) + 's';
-          var sh = pv.shift[i % pv.shift.length]; o.x = sh[0]; o.y = sh[1]; o.r = sh[2]; put(o);
-          o.paint.forEach(function (p) { if (p[1] !== 'none' && p[1] !== '#000' && p[1] !== '#000000') p[0].setAttribute('fill', pv.ink[i % pv.ink.length]); });
-        });
-        messy = true;
       };
-      var unpreview = function () { hero.removeAttribute('data-preview'); hero.style.background = ''; if (lede) lede.style.color = ledeColor; tidy(); };
+      var unpreview = function () { hero.removeAttribute('data-preview'); hero.style.background = ''; if (lede) lede.style.color = ledeColor; };
       if (fine) {
         var keys = ['leading', 'teaching', 'thinking'];
         Array.prototype.forEach.call(hero.querySelectorAll('.lede .peek'), function (t, i) {
