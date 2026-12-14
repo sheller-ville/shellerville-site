@@ -166,13 +166,10 @@
       if (messy) { tidy(); return; }
       scatter(1);
     });
-    // the settling hero: the shapes load as a mess and find their places as the headline lands.
-    // hover the headline and they drift; leave and they settle again. a drag turns the drift off, the mess is yours then.
+    // the previewing hero: hover a link in the lede and the hero becomes that page for a moment. a drag turns it off, the mess is yours then.
     if (hero.hasAttribute('data-settle')) {
       var dragged = false;
-      grabs.forEach(function (o) { o.el.style.transition = 'none'; });
-      scatter(1); label = function () {};
-      setTimeout(function () { grabs.forEach(function (o) { o.el.style.transition = ''; }); tidy(); }, 1300);
+      label = function () {};
       // hover a link in the lede and the hero previews that page: its background, its palette, a calm shift of the shapes
       var previews = {
         leading:  { bg: '#077387', ink: ['#FFBE00', '#FAFAF8', '#1E1E1E', '#FFBE00', '#1E1E1E', '#FAFAF8'], shift: [[-30, 40, -6], [20, -30, 4], [-40, 20, 3], [30, 30, -5], [-20, -40, 8], [15, 10, 0]] },
