@@ -733,8 +733,8 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .hero[data-preview="thinking"] .peek:not(:hover):not(:focus-visible){color:var(--pk)}
 .hero[data-preview="thinking"] .peek.pk-black:hover,.hero[data-preview="thinking"] .peek.pk-black:focus-visible{background:var(--black);color:var(--white)}
 /* the card contrasts with the previewed page it sits on */
-.hero[data-preview="leading"] .peek.pk-teal .pop{background:var(--white);color:var(--black)}
-.hero[data-preview="leading"] .peek.pk-teal .pop-h{color:var(--teal-deep)}
+.hero[data-preview="leading"] .peek.pk-teal .pop{background:var(--black);color:var(--white)}
+.hero[data-preview="leading"] .peek.pk-teal .pop-h{color:var(--yellow)}
 .hero[data-preview="teaching"] .peek.pk-green .pop{background:var(--black);color:var(--white)}
 .hero[data-preview="teaching"] .peek.pk-green .pop-h{color:var(--green)}
 .hero[data-preview="thinking"] .peek.pk-black .pop{background:var(--black);color:var(--white)}
