@@ -181,7 +181,7 @@
       var unpreview = function () { hero.removeAttribute('data-preview'); hero.style.background = ''; if (lede) lede.style.color = ledeColor; };
       var keys = ['leading', 'teaching', 'thinking'];
       Array.prototype.forEach.call(hero.querySelectorAll('.lede .peek'), function (t, i) {
-        var key = (t.getAttribute('href') || '').replace('.html', '') || keys[i];
+        var key = (t.getAttribute('href') || '').replace(/^.*\//, '').replace(/\.html$/, '') || keys[i]; if (!previews[key]) key = keys[i];
         t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; if (!dragged) preview(key); });
         t.addEventListener('pointerleave', function () { if (!dragged) unpreview(); });
         t.addEventListener('focus', function () { preview(key); }); t.addEventListener('blur', unpreview);
