@@ -714,7 +714,7 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .mess:active{transform:scale(.95)}
 .mess svg{width:14px;height:14px}
 .hero[data-settle] .play-bar{display:none}
-.hero[data-settle]{transition:background .6s var(--ease-out)}
+.hero[data-settle]{transition:background .6s,color .6s var(--ease-out)}
 .hero[data-settle] .hero-art{transition:opacity .5s var(--ease-out)}
 .hero[data-settle] .hero-art.alt{opacity:0;pointer-events:none}
 .hero[data-preview] .hero-art.home{opacity:0}
@@ -726,6 +726,11 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .hero[data-preview="teaching"] .lede{color:var(--black)!important}
 .hero[data-preview="teaching"] .btn-ghost{color:var(--black);border-color:var(--black)}
 .hero[data-preview="leading"] .btn-red,.hero[data-preview="teaching"] .btn-red{background:var(--black);border-color:var(--black);color:var(--white)}
+.hero[data-preview="thinking"]{color:var(--black)}
+.hero[data-preview="thinking"] .display .accent{color:var(--red)}
+.hero[data-preview="thinking"] .lede,.hero[data-preview="thinking"] .lede b{color:var(--black)!important}
+.hero[data-preview="thinking"] .btn-ghost{color:var(--black);border-color:var(--black)}
+.hero[data-preview="thinking"] .peek:not(:hover):not(:focus-visible){color:var(--black)}
 .play-hint{display:none;position:absolute;right:28px;top:66px;z-index:3;margin:0;max-width:210px;text-align:right;font:600 13px/1.4 var(--font);color:var(--on-dark);pointer-events:none}
 @media (max-width:900px){.play-hint{display:none}}
 @media (max-width:640px){.mess{right:20px;top:14px}}

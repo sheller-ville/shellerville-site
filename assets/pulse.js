@@ -171,7 +171,7 @@
       var dragged = false;
       label = function () {};
       // hover a link in the lede and the hero previews that page: its background, its palette, a calm shift of the shapes
-      var previews = { leading: { bg: '#077387' }, teaching: { bg: '#198F51', dark: true }, thinking: { bg: '#000000' } };
+      var previews = { leading: { bg: '#077387' }, teaching: { bg: '#198F51', dark: true }, thinking: { bg: '#FFFFFF', dark: true } };
       var lede = hero.querySelector('.lede'), ledeColor = lede ? lede.style.color : '';
       var preview = function (key) { // the hero becomes that page: its background and its own art fade in over the home art
         var pv = previews[key]; if (!pv) return;
