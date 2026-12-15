@@ -729,8 +729,10 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .hero[data-preview="thinking"]{color:var(--black)}
 .hero[data-preview="thinking"] .display .accent{color:var(--red)}
 .hero[data-preview="thinking"] .lede,.hero[data-preview="thinking"] .lede b{color:var(--black)!important}
-.hero[data-preview="thinking"] .btn-ghost{color:var(--black);border-color:var(--black)}
-.hero[data-preview="thinking"] .peek:not(:hover):not(:focus-visible){color:var(--black)}
+.hero[data-preview="thinking"] .btn-ghost{background:var(--black);color:var(--white);border-color:var(--black)}
+.hero[data-preview="thinking"] .peek:not(:hover):not(:focus-visible){color:var(--pk)}
+.hero[data-preview="thinking"] .peek.pk-black:hover,.hero[data-preview="thinking"] .peek.pk-black:focus-visible{background:var(--black);color:var(--white)}
+.hero[data-preview="thinking"] .peek.pk-black .pop{background:var(--black);color:var(--white)}
 .play-hint{display:none;position:absolute;right:28px;top:66px;z-index:3;margin:0;max-width:210px;text-align:right;font:600 13px/1.4 var(--font);color:var(--on-dark);pointer-events:none}
 @media (max-width:900px){.play-hint{display:none}}
 @media (max-width:640px){.mess{right:20px;top:14px}}
