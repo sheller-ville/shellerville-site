@@ -19,6 +19,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-off
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 h1,h2,h3{color:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:0}
 h2{font-size:clamp(32px,4.6vw,48px)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
 h2 i,h1 i{font-style:normal;color:var(--red)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
 .paper{background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px);background-size:22px 22px}
@@ -32,13 +34,14 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 
 <style>
 .hero{background:#000;color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center;min-height:min(640px,92vh);padding-top:56px;padding-bottom:56px}
-.hero .by{color:rgba(255,255,255,.6);margin:0 0 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center;min-height:min(640px,92vh);padding-top:56px;padding-bottom:0}
+.hero .copy{align-self:center;padding-bottom:56px}
+.hero .by{font-size:12px;white-space:nowrap;color:rgba(255,255,255,.6);margin:0 0 24px}
 .hero .by b{color:#fff}
 .hero h1{color:#fff;font-size:clamp(42px,6.4vw,76px);margin-bottom:26px}
 .hero p{color:rgba(255,255,255,.86);font-size:18px;max-width:30em;margin:0}
 .hero p u{text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
-.art{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:end}
+.art{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:end;align-self:end}
 .art>*{position:absolute}
 .s{animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
@@ -48,23 +51,23 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 @keyframes turn{to{rotate:360deg}}
 .draw path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease-out .8s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.art{max-width:360px;justify-self:center}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .copy{padding-bottom:0}.art{max-width:360px;justify-self:center}}
 </style>
 <header class="hero">
   <div class="wrap">
-    <div>
-      <p class="by cap"><b>Christine Sheller</b> &nbsp;·&nbsp; for Bryan Roman, GSW</p>
-      <h1>Experience design in LA. <i>Here's how I'd start.</i></h1>
-      <p>A first pass after our conversation: what I heard, where I've <u>solved it before</u>, and a first 90 days. Starting hypotheses from one call, built to sharpen with you and the team.</p>
+    <div class="copy">
+      <p class="by cap"><b>Christine Sheller</b> &nbsp;·&nbsp; for Bryan&nbsp;Roman,&nbsp;GSW</p>
+      <h1>Experience design in LA. <i>Here's how I'd&nbsp;start.</i></h1>
+      <p class="lede">Some notes after our call: what I heard, where I've <u>done this before</u>, and what my first 90&nbsp;days could look&nbsp;like.</p>
     </div>
     <div class="art" aria-hidden="true">
       <div class="s" style="left:44%;top:0;width:58%;height:58%;border-radius:50%;border:clamp(28px,4.4vw,52px) solid var(--pink);clip-path:inset(0 0 50% 0);animation-delay:.1s"></div>
-      <div class="s" style="left:66%;top:44%;width:34%;height:56%;background:var(--red);animation-delay:.25s"></div>
-      <div class="float" style="left:30%;top:30%;width:30%;height:30%;border-radius:50%;background:var(--yellow);animation-delay:.4s"></div>
-      <div class="s" style="left:16%;top:62%;width:50%;height:50%;border-radius:50%;background:var(--cream);clip-path:inset(0 0 24% 0);animation-delay:.55s"></div>
+      <div class="s" style="left:66%;bottom:0;width:34%;height:54%;background:var(--red);transform-origin:bottom;animation-delay:.25s"></div>
+      <div class="float" style="left:30%;top:28%;width:30%;height:30%;border-radius:50%;background:var(--yellow);animation-delay:.4s"></div>
+      <div class="s" style="left:12%;bottom:0;width:52%;height:26%;border-radius:999px 999px 0 0;background:var(--cream);transform-origin:bottom;animation-delay:.55s"></div>
       <div class="float" style="left:80%;top:10%;width:9%;height:9%;border-radius:50%;background:var(--red);animation-delay:.7s"></div>
       <svg class="spin" style="left:6%;top:12%;width:20%;height:20%;animation-delay:.6s" viewBox="0 0 40 40"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g></svg>
-      <svg class="draw" style="left:4%;top:40%;width:34%;height:20%" viewBox="0 0 140 70" fill="none"><path d="M4 60c20 2 34-8 30-18s-18 0-10 8 40 4 70-34m0 0-14 2m14-2-2 14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="draw" style="left:2%;top:42%;width:32%;height:20%" viewBox="0 0 140 70" fill="none"><path d="M4 60c20 2 34-8 30-18s-18 0-10 8 40 4 70-34m0 0-14 2m14-2-2 14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
   </div>
 </header>
@@ -76,9 +79,9 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .stat .n{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.04em;color:var(--head);line-height:1}
 .stat .n i{font-style:normal;color:var(--red)}
 .stat p{margin:12px 0 18px}
-.people{display:flex;flex-wrap:wrap;gap:4px}
-.people svg{width:15px;height:20px;opacity:.16;transition:opacity .35s,transform .35s}
-.people svg.on{opacity:1;transform:translateY(-2px)}
+.people{display:flex;flex-wrap:wrap;gap:5px 4px;min-height:150px;align-content:flex-start}
+.people svg{width:16px;height:24px;opacity:0;transform:translateY(10px) scale(.4);transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.people svg.on{opacity:1;transform:none}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:24px}
 .note{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--hair);padding:22px}
 .note svg{flex:none;width:52px;height:52px}
@@ -89,13 +92,13 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
   <div class="wrap">
     <h2 class="rise">What I heard<i>.</i></h2>
     <div class="grid2">
-      <div class="stat rise"><div class="n">30 <i>→</i> 130</div><p>Santa Monica has quadrupled, with a new creative director leading brand creative and no dedicated XD leader yet.</p><div class="people" data-from="30" data-to="130" data-color="#eb1000" data-dim="#3d3d3d"></div></div>
-      <div class="stat rise"><div class="n">35 <i>→</i> 40+</div><p>The XD group is healthy and growing into 2027, partly distributed, with everyone tied to an office.</p><div class="people" data-from="35" data-to="42" data-color="#0887a0" data-dim="#3d3d3d"></div></div>
+      <div class="stat rise"><div class="n"><span class="count" data-from="30" data-to="130">30</span></div><p>Santa Monica has grown from 30 to 130, with a new creative director on brand creative and no dedicated XD leader&nbsp;yet.</p><div class="people" data-from="30" data-to="130"></div></div>
+      <div class="stat rise"><div class="n"><span class="count" data-from="35" data-to="40" data-plus="1">35</span></div><p>The XD group is 35 today and growing past 40 in&nbsp;2027.</p><div class="people" data-from="35" data-to="42"></div></div>
     </div>
     <div class="notes">
-      <div class="note rise"><svg viewBox="0 0 52 52"><rect x="2" y="10" width="22" height="34" fill="#eb1000"/><path d="M28 44V26a11 11 0 0 1 22 0v18z" fill="#ffbe00"/></svg><div><b>Co-led</b><p>Brand creative alongside design, tech and UX, with a clear split of who owns what.</p></div></div>
-      <div class="note rise"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="#ee93ac"/><g stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M26 12v28M12 26h28M16 16l20 20M36 16 16 36"/></g></svg><div><b>Focus on AI</b><p>A lot of cooks in the kitchen. The group needs one strategy, approach and set of roles.</p></div></div>
-      <div class="note rise"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="20" height="20" fill="#0887a0"/><rect x="28" y="4" width="20" height="20" fill="#0887a0" opacity=".5"/><rect x="4" y="28" width="20" height="20" fill="#0887a0" opacity=".5"/><circle cx="38" cy="38" r="10" fill="#eb1000"/></svg><div><b>A blank canvas</b><p>Design systems aren't widely understood yet, and margins are tight. Room to build it right.</p></div></div>
+      <div class="note rise"><svg viewBox="0 0 52 52"><rect x="2" y="10" width="22" height="34" fill="#eb1000"/><path d="M28 44V26a11 11 0 0 1 22 0v18z" fill="#ffbe00"/></svg><div><b>Co-led</b><p>Brand creative alongside design, tech and UX, with a clear split of who owns&nbsp;what.</p></div></div>
+      <div class="note rise"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="20" height="20" fill="#0887a0"/><rect x="28" y="4" width="20" height="20" fill="#0887a0" opacity=".5"/><rect x="4" y="28" width="20" height="20" fill="#0887a0" opacity=".5"/><circle cx="38" cy="38" r="10" fill="#eb1000"/></svg><div><b>A blank canvas</b><p>Design systems aren't widely understood yet. Room to build it&nbsp;right.</p></div></div>
+      <div class="note rise"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="#ee93ac"/><g stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M26 12v28M12 26h28M16 16l20 20M36 16 16 36"/></g></svg><div><b>Focus on AI</b><p>A lot of cooks in the kitchen. The group needs one approach and clear&nbsp;roles.</p></div></div>
     </div>
   </div>
 </section>
@@ -143,29 +146,33 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .stop h3{color:#fff;font-size:28px;margin-bottom:6px}
 .stop h3::after{content:'.';color:var(--red)}
 .stop .when{color:rgba(255,255,255,.6);margin:0 0 10px}
-.stop ul{margin:0;padding-left:18px;color:rgba(255,255,255,.86)}
-.stop li{margin-bottom:8px}
-.arrow{position:absolute;top:14px;right:-12%;width:22%;height:40px}
-.arrow path{stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.2s ease-out}
-.days.in .arrow path{stroke-dashoffset:0}
-@media(max-width:820px){.track{grid-template-columns:1fr}.arrow{display:none}}
+.stop ul{margin:0;padding-left:16px;color:rgba(255,255,255,.8);font-size:15px;line-height:1.55}
+.stop li{margin-bottom:6px}
+.stop li::marker{color:var(--red)}
+.line{position:absolute;left:32px;right:calc((100% - 2*clamp(18px,3vw,36px))/3 - 32px);top:31px;border-top:3px dotted rgba(255,255,255,.5);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.16,1,.3,1) .2s}
+.days.in .line{transform:none}
+.ring{position:relative;z-index:1;transform:scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.days.in .ring{transform:none}
+.days.in .stop:nth-child(2) .ring{transition-delay:.1s}.days.in .stop:nth-child(3) .ring{transition-delay:.8s}.days.in .stop:nth-child(4) .ring{transition-delay:1.5s}
+@media(max-width:820px){.track{grid-template-columns:1fr}.line{display:none}}
 </style>
 <section class="days" id="days">
   <div class="wrap">
     <h2 class="rise">A first 90 days<i>.</i></h2>
     <div class="track">
-      <div class="stop rise"><div class="ring" style="background:var(--yellow)">30</div><p class="when cap">Days 1–30</p><h3>Listen</h3><ul><li>One-on-ones with the XD team, the new brand creative director, Scott and key client leads</li><li>Map the work coming into LA and where XD joins it</li><li>Learn how the distributed team works today</li></ul><svg class="arrow" viewBox="0 0 120 40" fill="none"><path d="M4 30c30-24 60-24 96-6m0 0-12-6m12 6-8 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="stop rise"><div class="ring" style="background:var(--pink)">60</div><p class="when cap">Days 31–60</p><h3>Define</h3><ul><li>Agree who owns what with brand creative, written down and shared</li><li>Set the craft bar and career paths with the team</li><li>One AI approach for the office, with clear roles</li></ul><svg class="arrow" viewBox="0 0 120 40" fill="none"><path d="M4 30c30-24 60-24 96-6m0 0-12-6m12 6-8 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-      <div class="stop rise"><div class="ring" style="background:var(--red);color:#fff">90</div><p class="when cap">Days 61–90</p><h3>Show</h3><ul><li>A few visible client wins where XD and brand worked as one</li><li>Prototypes in pitches that make the case instead of describing it</li><li>Share what's working with the NY and Columbus teams</li></ul></div>
+      <div class="line" aria-hidden="true"></div>
+      <div class="stop rise"><div class="ring" style="background:var(--yellow)">30</div><p class="when cap">Days 1–30</p><h3>Listen</h3><ul><li>Meet the XD team, the new brand creative director, Scott and key client&nbsp;leads</li><li>See how work comes into LA and where XD joins&nbsp;in</li><li>Learn how the team works across&nbsp;offices</li></ul></div>
+      <div class="stop rise"><div class="ring" style="background:var(--pink)">60</div><p class="when cap">Days 31–60</p><h3>Define</h3><ul><li>Work out who owns what together with brand&nbsp;creative</li><li>Set the craft bar and career paths with the&nbsp;team</li><li>Pick one AI approach for the office, with clear&nbsp;roles</li></ul></div>
+      <div class="stop rise"><div class="ring" style="background:var(--red);color:#fff">90</div><p class="when cap">Days 61–90</p><h3>Show</h3><ul><li>Deliver a few client wins with XD and brand working as&nbsp;one</li><li>Put prototypes in pitches</li><li>Share what's working with the other&nbsp;offices</li></ul></div>
     </div>
   </div>
 </section>
 
 <style>
 .next{padding:clamp(64px,8vw,104px) 0}
-.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:36px;padding:0;list-style:none}
-.qs li{background:var(--card);border:1px solid var(--hair);padding:20px 22px 20px 56px;position:relative;font-weight:500}
-.qs li::before{content:'';position:absolute;left:20px;top:24px;width:18px;height:18px;border-radius:50%;background:var(--c)}
+.qs{max-width:780px;margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--hair)}
+.qs li{padding:14px 0 14px 30px;position:relative;font-size:16px;border-bottom:1px solid var(--hair)}
+.qs li::before{content:'';position:absolute;left:0;top:21px;width:11px;height:11px;border-radius:50%;background:var(--c)}
 footer{background:#000;color:rgba(255,255,255,.86);padding:36px 0;font-size:16px}
 footer b{color:#fff}footer b::after{content:'.';color:var(--red)}
 footer a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--red)}
@@ -176,10 +183,9 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--red)}
     <ul class="qs">
       <li class="rise" style="--c:var(--red)">How does the new brand creative director see the partnership?</li>
       <li class="rise" style="--c:var(--yellow)">Which clients and pitches would benefit most from XD in the next six months?</li>
-      <li class="rise" style="--c:var(--teal)">Where does the AI work stand today, and who owns which decisions?</li>
-      <li class="rise" style="--c:var(--pink)">What does the budget allow for growing the LA team?</li>
-      <li class="rise" style="--c:var(--green)">How do the NY and Columbus XD leads want to work with LA?</li>
-      <li class="rise" style="--c:var(--red)">What's working today that we should protect?</li>
+      <li class="rise" style="--c:var(--teal)">What's next on your AI roadmap for the group, and where could LA&nbsp;help?</li>
+      <li class="rise" style="--c:var(--pink)">How do the XD leads in the other offices want to work with&nbsp;LA?</li>
+      <li class="rise" style="--c:var(--green)">What's working today that we should protect?</li>
     </ul>
   </div>
 </section>
@@ -195,14 +201,12 @@ const arts={
  core:`<div style="inset:0;background:#eb1000"></div><div style="right:-14%;top:-24%;width:56%;aspect-ratio:1;border-radius:50%;background:#ffbe00"></div><div style="left:30%;top:52%;width:80%;height:13%;border-radius:100px;background:#2b2b2b"></div><div style="left:18%;top:70%;width:90%;height:13%;border-radius:100px;background:#2b2b2b"></div><svg style="left:14%;top:22%;width:38%" viewBox="0 0 80 24" fill="none"><path d="M2 20c6-10 10-10 14 0s8 10 12-2 10-14 14-2 8 12 14 0 10-14 22-12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
  ai:`<div style="inset:0;background:#000"></div><div style="left:22%;top:12%;width:56%;aspect-ratio:1;background:#eb1000;transform-origin:center;rotate:45deg"></div><div style="left:44%;top:46%;width:46%;height:16%;border-radius:100px;background:#ee93ac"></div><svg style="left:30%;top:14%;width:30%" viewBox="0 0 40 40"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g></svg><div style="left:-10%;bottom:-20%;width:40%;aspect-ratio:1;border-radius:50%;background:#fafaf8"></div>`,
  systems:`<div style="inset:0;background:#198f51"></div><div style="left:10%;top:14%;width:34%;height:34%;background:#ffbe00"></div><div style="left:50%;top:14%;width:34%;height:34%;background:#fafaf8"></div><div style="left:10%;top:54%;width:34%;height:34%;background:#ee93ac"></div><div style="left:50%;top:54%;width:34%;height:34%;border-radius:50%;background:#eb1000"></div>`,
- margins:`<div style="inset:0;background:#ffbe00"></div><div style="left:-10%;bottom:-30%;width:80%;aspect-ratio:1;border-radius:50%;background:#fafaf8"></div><div style="right:10%;top:14%;width:22%;height:70%;background:#eb1000;border-radius:100px 100px 0 0"></div><svg style="left:16%;top:22%;width:34%" viewBox="0 0 60 40" fill="none"><path d="M4 34c14-4 20-14 22-28m0 0-8 6m8-6 6 8" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg>`
 };
 const rows=[
  {a:'team',k:'One team',col:'#0887a0',c:"Make brand and XD one creative team",how:"Co-create a simple charter with the brand creative director: who owns what, how we decide, and one shared bar for quality.",done:"At O3, I co-created the team charter, a 13-role skills matrix and a goals framework the whole firm adopted. Client satisfaction rose from 76% to 88%."},
  {a:'core',k:'XD as core',col:'#eb1000',c:"Establish XD as a core function",how:"Bring XD into pitches and planning early, with prototypes that show the idea working, and give the team clear career paths.",done:"I've built design teams from zero three times. At FS Investments, I moved design upstream into product and business decisions that used to be made without it."},
- {a:'ai',k:'AI focus',col:'#000',c:"Bring focus to AI",how:"Start with the problem, not the tools. Agree on one approach, clear roles and a few use cases worth scaling.",done:"At Cella, I lead AI strategy for enterprise creative teams and built a Claude and Figma workflow wired to the design system, roughly tripling on-brand output."},
  {a:'systems',k:'Design systems',col:'#198f51',c:"Grow design systems understanding",how:"Teach by showing working systems, and make them the shared base for brand and XD work.",done:"I built brand and design systems for IRONMAN, American Family Insurance, LEK and Brixmor, and I teach interaction design and an AI product studio at ArtCenter."},
- {a:'margins',k:'Tight margins',col:'#ffbe00',c:"Grow on tight margins",how:"Use systems and AI to cut repeat work, and keep great people so the team compounds.",done:"Team retention above 90% at O3, $5M+ a year in new and retained revenue, and $5.2M in annual print savings at FS Investments."}
+ {a:'ai',k:'AI focus',col:'#000',c:"Bring focus to AI",how:"Start with the problem, not the tools. Agree on one approach, clear roles and a few use cases worth scaling.",done:"At Cella, I lead AI strategy for enterprise creative teams and built a Claude and Figma workflow wired to the design system, roughly tripling on-brand output."}
 ];
 const tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
 tabs.innerHTML=rows.map((r,i)=>`<button class="tab" role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" style="--c:${r.col}"><span class="d"></span>${r.k}</button>`).join('');
@@ -211,20 +215,29 @@ const tb=[...tabs.children],pn=[...panels.children];
 const pick=i=>{tb.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});pn.forEach((p,j)=>{p.hidden=j!==i;if(j===i){const pic=p.querySelector('.pic');pic.innerHTML=pic.innerHTML}})};
 tb.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?(i+1)%tb.length:e.key==='ArrowLeft'?(i-1+tb.length)%tb.length:e.key==='Home'?0:e.key==='End'?tb.length-1:null;if(n===null)return;e.preventDefault();pick(n);tb[n].focus();tb[n].scrollIntoView({block:'nearest',inline:'nearest'})})});
 
-const person=c=>`<svg viewBox="0 0 15 20"><circle cx="7.5" cy="4.5" r="4" fill="${c}"/><path d="M1 20v-4a6.5 6.5 0 0 1 13 0v4z" fill="${c}"/></svg>`;
+const cols=['#eb1000','#ffbe00','#0887a0','#ee93ac','#198f51','#000'];
+const person=(c,k)=>{const sh=k%3;return `<svg viewBox="0 0 16 24" aria-hidden="true">${sh===0?`<circle cx="8" cy="5" r="4.5" fill="${c}"/>`:sh===1?`<rect x="3.5" y=".5" width="9" height="9" fill="${c}"/>`:`<path d="M3.5 9.5a4.5 4.5 0 0 1 9 0z" fill="${c}"/>`}<path d="M1 24v-6a7 7 0 0 1 14 0v6z" fill="${c}"/></svg>`};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fillPeople=el=>{
-  const from=+el.dataset.from,to=+el.dataset.to,col=el.dataset.color;
-  const dim='#3d3d3d';
-  el.innerHTML=Array.from({length:to},(_,i)=>person(i<from?dim:col)).join('');
+const crowds=[...document.querySelectorAll('.stat')].map(st=>{
+  const el=st.querySelector('.people'),num=st.querySelector('.count');
+  const from=+el.dataset.from,to=+el.dataset.to,nTo=+num.dataset.to,plus=num.dataset.plus;
+  el.innerHTML=Array.from({length:to},(_,i)=>person(cols[(i*7)%cols.length],i)).join('');
   const kids=[...el.children];
-  kids.forEach((k,i)=>{if(i<from)k.classList.add('on')});
-  if(reduce){kids.forEach(k=>k.classList.add('on'));return}
-  el._grow=()=>kids.slice(from).forEach((k,i)=>setTimeout(()=>k.classList.add('on'),i*18));
-};
-document.querySelectorAll('.people').forEach(fillPeople);
+  const show=n=>kids.forEach((k,i)=>k.classList.toggle('on',i<n));
+  if(reduce){show(to);num.textContent=nTo+(plus?'+':'');return null}
+  let timers=[];
+  const run=()=>{timers.forEach(clearTimeout);timers=[];show(0);num.textContent=num.dataset.from;
+    kids.slice(0,from).forEach((k,i)=>timers.push(setTimeout(()=>k.classList.add('on'),i*12)));
+    const t0=from*12+900;
+    kids.slice(from).forEach((k,i)=>timers.push(setTimeout(()=>{k.classList.add('on');num.textContent=Math.round(+num.dataset.from+(nTo-+num.dataset.from)*(i+1)/(to-from))},t0+i*22)));
+    const end=t0+(to-from)*22;
+    timers.push(setTimeout(()=>{num.textContent=nTo+(plus?'+':'')},end));
+    timers.push(setTimeout(run,end+3200));};
+  return {st,run};
+}).filter(Boolean);
+crowds.forEach(c=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){c.run();o.disconnect()}},{threshold:.3}).observe(c.st));
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const p=e.target.querySelector('.people');if(p&&p._grow){p._grow();p._grow=null}io.unobserve(e.target)}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.2});
 document.querySelectorAll('.rise,#days').forEach(el=>io.observe(el));
 }
 </script>
