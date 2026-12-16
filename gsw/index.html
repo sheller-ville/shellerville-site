@@ -97,6 +97,18 @@ html{scroll-behavior:smooth}
 .note svg{flex:none;width:52px;height:52px}
 .note b{display:block;color:var(--head);font-size:19px;margin-bottom:4px}
 .note p{margin:0;font-size:16px}
+.note{cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .45s cubic-bezier(.16,1,.3,1),border-color .3s,opacity .7s cubic-bezier(.16,1,.3,1)}
+.note:hover,.note:focus-visible,.note.act{transform:translateY(-6px);border-color:var(--c);box-shadow:6px 6px 0 var(--c)}
+.note:focus-visible{outline:none}
+.note svg *{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.co:is(:hover,:focus-visible,.act) .a{transform:translateX(2px) rotate(-4deg)}
+.co:is(:hover,:focus-visible,.act) .b{transform:translateX(-2px) translateY(-3px)}
+.bc .f1,.bc .f2{opacity:.35}
+.bc:is(:hover,:focus-visible,.act) .f1{opacity:1}
+.bc:is(:hover,:focus-visible,.act) .f2{opacity:1;transition-delay:.12s}
+.bc:is(:hover,:focus-visible,.act) .o{transform:scale(1.25)}
+.ai:is(:hover,:focus-visible,.act) .st{transform:rotate(135deg)}
+.ai:is(:hover,:focus-visible,.act) .o{transform:scale(.9)}
 </style>
 <section class="heard paper">
   <div class="wrap">
@@ -106,9 +118,9 @@ html{scroll-behavior:smooth}
       <div class="stat rise"><div class="n"><span class="count" data-from="35" data-to="40" data-plus="1">35</span></div><p>The XD group is 35 today with potential to grow past 40 in&nbsp;2027.</p><div class="people" data-from="35" data-to="42" data-color="#0887a0"></div></div>
     </div>
     <div class="notes">
-      <div class="note rise"><svg viewBox="0 0 52 52"><rect x="2" y="10" width="22" height="34" fill="#eb1000"/><path d="M28 44V26a11 11 0 0 1 22 0v18z" fill="#ffbe00"/></svg><div><b>Co-led</b><p>Brand creative alongside design, tech and UX, with a clear split of who owns&nbsp;what.</p></div></div>
-      <div class="note rise"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="20" height="20" fill="#0887a0"/><rect x="28" y="4" width="20" height="20" fill="#0887a0" opacity=".5"/><rect x="4" y="28" width="20" height="20" fill="#0887a0" opacity=".5"/><circle cx="38" cy="38" r="10" fill="#eb1000"/></svg><div><b>A blank canvas</b><p>Design systems aren't widely understood yet. Room to build it&nbsp;right.</p></div></div>
-      <div class="note rise"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="#ee93ac"/><g stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M26 12v28M12 26h28M16 16l20 20M36 16 16 36"/></g></svg><div><b>Focus on AI</b><p>A lot of cooks in the kitchen. The group needs one approach and clear&nbsp;roles.</p></div></div>
+      <div class="note rise co" tabindex="0" style="--c:#eb1000"><svg viewBox="0 0 52 52"><rect class="a" x="2" y="10" width="22" height="34" fill="#eb1000"/><path class="b" d="M28 44V26a11 11 0 0 1 22 0v18z" fill="#ffbe00"/></svg><div><b>Co-led</b><p>Brand creative alongside design, tech and UX, with a clear split of who owns&nbsp;what.</p></div></div>
+      <div class="note rise bc" tabindex="0" style="--c:#0887a0"><svg viewBox="0 0 52 52"><rect x="4" y="4" width="20" height="20" fill="#0887a0"/><rect class="f1" x="28" y="4" width="20" height="20" fill="#0887a0"/><rect class="f2" x="4" y="28" width="20" height="20" fill="#0887a0"/><circle class="o" cx="38" cy="38" r="10" fill="#eb1000"/></svg><div><b>A blank canvas</b><p>Design systems aren't widely understood yet. Room to build it&nbsp;right.</p></div></div>
+      <div class="note rise ai" tabindex="0" style="--c:#ee93ac"><svg viewBox="0 0 52 52"><circle class="o" cx="26" cy="26" r="22" fill="#ee93ac"/><g class="st" stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M26 12v28M12 26h28M16 16l20 20M36 16 16 36"/></g></svg><div><b>Focus on AI</b><p>A lot of cooks in the kitchen. The group needs one approach and clear&nbsp;roles.</p></div></div>
     </div>
   </div>
 </section>
@@ -279,6 +291,10 @@ const setOn=i=>{stops.forEach((st,j)=>{st.classList.toggle('on',j===i);st.setAtt
 const stopAuto=()=>{auto.forEach(clearTimeout);auto=[]};
 stops.forEach((st,i)=>{['mouseenter','focus','click'].forEach(ev=>st.addEventListener(ev,()=>{stopAuto();setOn(i)}));st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopAuto();setOn(i)}})});
 new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(reduce){setOn(0);return}setOn(0);auto=[setTimeout(()=>setOn(1),1800),setTimeout(()=>setOn(2),3600)]},{threshold:.4}).observe(document.getElementById('days'));
+
+const notes=[...document.querySelectorAll('.note')];
+notes.forEach(n=>n.addEventListener('click',()=>{const on=!n.classList.contains('act');notes.forEach(m=>m.classList.remove('act'));n.classList.toggle('act',on)}));
+if(!reduce)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();notes.forEach((n,i)=>{setTimeout(()=>n.classList.add('act'),900+i*450);setTimeout(()=>n.classList.remove('act'),900+i*450+700)})},{threshold:.6}).observe(document.querySelector('.notes'));
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.2});
 document.querySelectorAll('.rise,#days').forEach(el=>io.observe(el));
