@@ -43,7 +43,15 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .hero p{color:rgba(255,255,255,.86);font-size:18px;max-width:30em;margin:0}
 .hero p u{text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
 .art{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:end;align-self:end}
-.art>*{position:absolute}
+.art>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art>svg.ast{inset:auto;left:54%;top:8%;width:24%;height:24%}
+.art g{transform-box:fill-box;transform-origin:center}
+.up{animation:up 1s cubic-bezier(.16,1,.3,1) both;transform-origin:bottom!important}
+@keyframes up{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.slide{animation:slide 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes slide{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
+.spin2{animation:pop .9s cubic-bezier(.34,1.56,.64,1) .8s both,turn 22s linear 1.7s infinite}
+.art:hover .slide{transform:translateX(-12px);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .s{animation:pop .9s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
 .float{animation:pop .9s cubic-bezier(.34,1.56,.64,1) both,bob 6s ease-in-out 1s infinite}
@@ -59,15 +67,17 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="copy">
       <p class="by cap"><b>Christine Sheller</b> &nbsp;·&nbsp; for Bryan&nbsp;Roman,&nbsp;GSW</p>
-      <h1>Experience design in LA. <i>Here's how I'd&nbsp;start<span class="pd"></span></i></h1>
+      <h1>Experience design in <span style="white-space:nowrap">LA<span class="pd" style="background:#fff"></span></span> <i>A few first&nbsp;thoughts<span class="pd"></span></i></h1>
       <p class="lede">Some notes after our call: what I heard, where I've <a href="#challenges">done this before</a>, and what my first 90&nbsp;days could look&nbsp;like.</p>
     </div>
     <div class="art" aria-hidden="true">
-      <div class="s" style="left:40%;top:4%;width:60%;height:60%;border-radius:50%;border:clamp(28px,4.4vw,52px) solid var(--pink);clip-path:inset(0 0 50% 0);animation-delay:.1s"></div>
-      <div class="float" style="left:22%;top:30%;width:28%;height:28%;border-radius:50%;background:var(--yellow);animation-delay:.3s"></div>
-      <div class="s" style="left:66%;bottom:0;width:34%;height:54%;background:var(--red);transform-origin:bottom;animation-delay:.2s"></div>
-      <div class="s" style="left:8%;bottom:0;width:54%;height:27%;border-radius:999px 999px 0 0;background:var(--cream);transform-origin:bottom;animation-delay:.45s"></div>
-      <svg class="spin" style="left:0;top:4%;width:23%;height:23%;animation-delay:.6s" viewBox="950 185 205 205" aria-hidden="true"><path fill-rule="evenodd" d="M960.601 254.752L959.845 258.533L960.601 260.045L962.87 260.802L964.382 262.314H965.894L981.775 270.632H983.287L995.386 276.682H996.899L1000.68 278.95H1002.19L1005.97 281.219H1007.49L1011.27 283.488H1012.78L1016.56 285.756L1023.37 288.025L1028.66 291.05H1030.17L1038.49 295.587L1001.44 323.566L986.312 337.178H985.556L977.237 345.496H976.481L971.944 350.033L968.919 351.546L968.163 353.058L968.919 356.839L972.7 357.595L975.725 356.083L1005.22 329.616L1019.58 319.029L1022.61 316.004L1040 303.905L1040.76 304.661V314.492L1041.51 315.248V376.5L1043.78 378.013H1046.05L1048.32 375.744V307.686L1047.56 306.93V302.393L1048.32 301.636L1051.35 302.393L1052.86 303.905L1056.64 305.417L1058.15 306.93L1061.93 308.442L1072.52 315.248L1076.3 316.76L1077.81 318.273L1081.59 319.785L1083.11 321.298L1086.89 322.81L1088.4 324.322L1092.18 325.835L1093.69 327.347L1097.47 328.86L1102.77 332.641L1118.65 340.959L1125.45 345.496L1130.75 347.765L1132.26 349.277L1139.82 353.058L1143.6 352.302L1144.36 350.79L1143.6 347.009L1126.21 337.934L1124.7 336.422L1120.92 334.909L1119.4 333.397L1094.45 319.785L1089.16 316.004L1085.37 314.492L1083.86 312.979L1080.08 311.467L1078.57 309.955L1074.79 308.442L1073.27 306.93L1069.49 305.417L1067.98 303.905L1064.2 302.393L1052.1 294.831L1083.11 272.145L1112.6 252.483L1125.45 242.653L1133.01 235.091H1133.77L1143.6 224.504V220.723L1142.09 219.21H1139.06L1122.43 235.847L1114.11 242.653L1071.76 271.388L1048.32 288.781L1047.56 288.025V250.215L1046.81 249.459V232.822L1046.05 232.066V196.524L1043.78 195.012H1041.51L1040 195.768L1039.25 197.281V234.334L1040 235.091V254.752L1040.76 255.508V288.025L1040 288.781L1028.66 282.731H1027.15L1023.37 280.463H1021.85L1018.07 278.194H1016.56L1007.49 273.657H1005.97L1002.19 271.388L995.386 269.12L990.093 266.095H988.58L964.382 253.996L960.601 254.752Z" fill="#fff"/></svg>
+      <svg viewBox="0 0 600 640" preserveAspectRatio="xMaxYMax meet">
+        <g class="up" style="animation-delay:.05s"><path d="M150 640a225 225 0 0 1 450 0z" fill="#ffbe00"/></g>
+        <g class="up" style="animation-delay:.25s"><path d="M30 640V390a95 95 0 0 1 190 0V640z" fill="#f3efe6"/></g>
+        <g class="slide" style="animation-delay:.45s"><rect x="330" y="478" width="270" height="100" rx="50" fill="#eb1000"/></g>
+        <g class="slide" style="animation-delay:.6s"><circle cx="290" cy="270" r="42" fill="#ee93ac"/></g>
+      </svg>
+      <svg class="ast spin" viewBox="950 185 205 205" style="animation-delay:.8s"><path fill-rule="evenodd" d="M960.601 254.752L959.845 258.533L960.601 260.045L962.87 260.802L964.382 262.314H965.894L981.775 270.632H983.287L995.386 276.682H996.899L1000.68 278.95H1002.19L1005.97 281.219H1007.49L1011.27 283.488H1012.78L1016.56 285.756L1023.37 288.025L1028.66 291.05H1030.17L1038.49 295.587L1001.44 323.566L986.312 337.178H985.556L977.237 345.496H976.481L971.944 350.033L968.919 351.546L968.163 353.058L968.919 356.839L972.7 357.595L975.725 356.083L1005.22 329.616L1019.58 319.029L1022.61 316.004L1040 303.905L1040.76 304.661V314.492L1041.51 315.248V376.5L1043.78 378.013H1046.05L1048.32 375.744V307.686L1047.56 306.93V302.393L1048.32 301.636L1051.35 302.393L1052.86 303.905L1056.64 305.417L1058.15 306.93L1061.93 308.442L1072.52 315.248L1076.3 316.76L1077.81 318.273L1081.59 319.785L1083.11 321.298L1086.89 322.81L1088.4 324.322L1092.18 325.835L1093.69 327.347L1097.47 328.86L1102.77 332.641L1118.65 340.959L1125.45 345.496L1130.75 347.765L1132.26 349.277L1139.82 353.058L1143.6 352.302L1144.36 350.79L1143.6 347.009L1126.21 337.934L1124.7 336.422L1120.92 334.909L1119.4 333.397L1094.45 319.785L1089.16 316.004L1085.37 314.492L1083.86 312.979L1080.08 311.467L1078.57 309.955L1074.79 308.442L1073.27 306.93L1069.49 305.417L1067.98 303.905L1064.2 302.393L1052.1 294.831L1083.11 272.145L1112.6 252.483L1125.45 242.653L1133.01 235.091H1133.77L1143.6 224.504V220.723L1142.09 219.21H1139.06L1122.43 235.847L1114.11 242.653L1071.76 271.388L1048.32 288.781L1047.56 288.025V250.215L1046.81 249.459V232.822L1046.05 232.066V196.524L1043.78 195.012H1041.51L1040 195.768L1039.25 197.281V234.334L1040 235.091V254.752L1040.76 255.508V288.025L1040 288.781L1028.66 282.731H1027.15L1023.37 280.463H1021.85L1018.07 278.194H1016.56L1007.49 273.657H1005.97L1002.19 271.388L995.386 269.12L990.093 266.095H988.58L964.382 253.996L960.601 254.752Z" fill="#fff"/></svg>
     </div>
   </div>
 </header>
