@@ -36,8 +36,8 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .hero{background:#000;color:#fff;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:center;min-height:min(640px,92vh);padding-top:56px;padding-bottom:0}
 .hero .copy{align-self:center;padding-bottom:56px}
-.hero .by{font-size:12px;white-space:nowrap;color:rgba(255,255,255,.6);margin:0 0 24px}
-.hero .by b{color:#fff}
+.hero .by{font-size:12px;white-space:nowrap;color:rgba(255,255,255,.7);margin:0 0 24px}
+.hero .by b{color:inherit;font-weight:inherit}
 .hero h1{color:#fff;font-size:clamp(42px,6.4vw,76px);margin-bottom:26px}
 .hero p{color:rgba(255,255,255,.86);font-size:18px;max-width:30em;margin:0}
 .hero p u{text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
@@ -49,8 +49,9 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 @keyframes bob{50%{translate:0 -10px}}
 .spin{animation:pop .9s both,turn 18s linear 1s infinite}
 @keyframes turn{to{rotate:360deg}}
-.draw path{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease-out .8s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+html{scroll-behavior:smooth}
+.hero p a{color:#fff;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:2px}
+.hero p a:hover{color:var(--yellow)}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .copy{padding-bottom:0}.art{max-width:360px;justify-self:center}}
 </style>
 <header class="hero">
@@ -58,16 +59,14 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
     <div class="copy">
       <p class="by cap"><b>Christine Sheller</b> &nbsp;·&nbsp; for Bryan&nbsp;Roman,&nbsp;GSW</p>
       <h1>Experience design in LA. <i>Here's how I'd&nbsp;start.</i></h1>
-      <p class="lede">Some notes after our call: what I heard, where I've <u>done this before</u>, and what my first 90&nbsp;days could look&nbsp;like.</p>
+      <p class="lede">Some notes after our call: what I heard, where I've <a href="#challenges">done this before</a>, and what my first 90&nbsp;days could look&nbsp;like.</p>
     </div>
     <div class="art" aria-hidden="true">
-      <div class="s" style="left:44%;top:0;width:58%;height:58%;border-radius:50%;border:clamp(28px,4.4vw,52px) solid var(--pink);clip-path:inset(0 0 50% 0);animation-delay:.1s"></div>
-      <div class="s" style="left:66%;bottom:0;width:34%;height:54%;background:var(--red);transform-origin:bottom;animation-delay:.25s"></div>
-      <div class="float" style="left:30%;top:28%;width:30%;height:30%;border-radius:50%;background:var(--yellow);animation-delay:.4s"></div>
-      <div class="s" style="left:12%;bottom:0;width:52%;height:26%;border-radius:999px 999px 0 0;background:var(--cream);transform-origin:bottom;animation-delay:.55s"></div>
-      <div class="float" style="left:80%;top:10%;width:9%;height:9%;border-radius:50%;background:var(--red);animation-delay:.7s"></div>
-      <svg class="spin" style="left:6%;top:12%;width:20%;height:20%;animation-delay:.6s" viewBox="0 0 40 40"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g></svg>
-      <svg class="draw" style="left:2%;top:42%;width:32%;height:20%" viewBox="0 0 140 70" fill="none"><path d="M4 60c20 2 34-8 30-18s-18 0-10 8 40 4 70-34m0 0-14 2m14-2-2 14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="s" style="left:40%;top:4%;width:60%;height:60%;border-radius:50%;border:clamp(28px,4.4vw,52px) solid var(--pink);clip-path:inset(0 0 50% 0);animation-delay:.1s"></div>
+      <div class="float" style="left:22%;top:30%;width:28%;height:28%;border-radius:50%;background:var(--yellow);animation-delay:.3s"></div>
+      <div class="s" style="left:66%;bottom:0;width:34%;height:54%;background:var(--red);transform-origin:bottom;animation-delay:.2s"></div>
+      <div class="s" style="left:8%;bottom:0;width:54%;height:27%;border-radius:999px 999px 0 0;background:var(--cream);transform-origin:bottom;animation-delay:.45s"></div>
+      <svg class="spin" style="left:0;top:4%;width:23%;height:23%;animation-delay:.6s" viewBox="950 185 205 205" aria-hidden="true"><path fill-rule="evenodd" d="M960.601 254.752L959.845 258.533L960.601 260.045L962.87 260.802L964.382 262.314H965.894L981.775 270.632H983.287L995.386 276.682H996.899L1000.68 278.95H1002.19L1005.97 281.219H1007.49L1011.27 283.488H1012.78L1016.56 285.756L1023.37 288.025L1028.66 291.05H1030.17L1038.49 295.587L1001.44 323.566L986.312 337.178H985.556L977.237 345.496H976.481L971.944 350.033L968.919 351.546L968.163 353.058L968.919 356.839L972.7 357.595L975.725 356.083L1005.22 329.616L1019.58 319.029L1022.61 316.004L1040 303.905L1040.76 304.661V314.492L1041.51 315.248V376.5L1043.78 378.013H1046.05L1048.32 375.744V307.686L1047.56 306.93V302.393L1048.32 301.636L1051.35 302.393L1052.86 303.905L1056.64 305.417L1058.15 306.93L1061.93 308.442L1072.52 315.248L1076.3 316.76L1077.81 318.273L1081.59 319.785L1083.11 321.298L1086.89 322.81L1088.4 324.322L1092.18 325.835L1093.69 327.347L1097.47 328.86L1102.77 332.641L1118.65 340.959L1125.45 345.496L1130.75 347.765L1132.26 349.277L1139.82 353.058L1143.6 352.302L1144.36 350.79L1143.6 347.009L1126.21 337.934L1124.7 336.422L1120.92 334.909L1119.4 333.397L1094.45 319.785L1089.16 316.004L1085.37 314.492L1083.86 312.979L1080.08 311.467L1078.57 309.955L1074.79 308.442L1073.27 306.93L1069.49 305.417L1067.98 303.905L1064.2 302.393L1052.1 294.831L1083.11 272.145L1112.6 252.483L1125.45 242.653L1133.01 235.091H1133.77L1143.6 224.504V220.723L1142.09 219.21H1139.06L1122.43 235.847L1114.11 242.653L1071.76 271.388L1048.32 288.781L1047.56 288.025V250.215L1046.81 249.459V232.822L1046.05 232.066V196.524L1043.78 195.012H1041.51L1040 195.768L1039.25 197.281V234.334L1040 235.091V254.752L1040.76 255.508V288.025L1040 288.781L1028.66 282.731H1027.15L1023.37 280.463H1021.85L1018.07 278.194H1016.56L1007.49 273.657H1005.97L1002.19 271.388L995.386 269.12L990.093 266.095H988.58L964.382 253.996L960.601 254.752Z" fill="#fff"/></svg>
     </div>
   </div>
 </header>
@@ -80,7 +79,7 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .stat .n i{font-style:normal;color:var(--red)}
 .stat p{margin:12px 0 18px}
 .people{display:flex;flex-wrap:wrap;gap:5px 4px;min-height:150px;align-content:flex-start}
-.people svg{width:16px;height:24px;opacity:0;transform:translateY(10px) scale(.4);transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.people svg{width:20px;height:20px;opacity:0;transform:translateY(10px) scale(.4);transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .people svg.on{opacity:1;transform:none}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:24px}
 .note{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--hair);padding:22px}
@@ -92,8 +91,8 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
   <div class="wrap">
     <h2 class="rise">What I heard<i>.</i></h2>
     <div class="grid2">
-      <div class="stat rise"><div class="n"><span class="count" data-from="30" data-to="130">30</span></div><p>Santa Monica has grown from 30 to 130, with a new creative director on brand creative and no dedicated XD leader&nbsp;yet.</p><div class="people" data-from="30" data-to="130"></div></div>
-      <div class="stat rise"><div class="n"><span class="count" data-from="35" data-to="40" data-plus="1">35</span></div><p>The XD group is 35 today and growing past 40 in&nbsp;2027.</p><div class="people" data-from="35" data-to="42"></div></div>
+      <div class="stat rise"><div class="n"><span class="count" data-from="30" data-to="130">30</span></div><p>Santa Monica has grown from 30 to 130, with a new creative director on brand creative and no dedicated XD leader&nbsp;yet.</p><div class="people" data-from="30" data-to="130" data-color="#eb1000"></div></div>
+      <div class="stat rise"><div class="n"><span class="count" data-from="35" data-to="40" data-plus="1">35</span></div><p>The XD group is 35 today with potential to grow past 40 in&nbsp;2027.</p><div class="people" data-from="35" data-to="42" data-color="#0887a0"></div></div>
     </div>
     <div class="notes">
       <div class="note rise"><svg viewBox="0 0 52 52"><rect x="2" y="10" width="22" height="34" fill="#eb1000"/><path d="M28 44V26a11 11 0 0 1 22 0v18z" fill="#ffbe00"/></svg><div><b>Co-led</b><p>Brand creative alongside design, tech and UX, with a clear split of who owns&nbsp;what.</p></div></div>
@@ -118,18 +117,18 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .pic{position:relative;min-height:260px;overflow:hidden}
 .pic>*{position:absolute;animation:pop .8s cubic-bezier(.34,1.56,.64,1) both}
 .pic>:nth-child(2){animation-delay:.08s}.pic>:nth-child(3){animation-delay:.16s}.pic>:nth-child(4){animation-delay:.24s}.pic>:nth-child(5){animation-delay:.32s}
-.body{padding:clamp(24px,3.4vw,44px);display:grid;gap:24px;align-content:center}
+.body{padding:clamp(24px,3.2vw,40px);display:grid;gap:20px;align-content:center}
 .body .num{color:var(--meta)}
-.body h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.035em}
+.body h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
 .body h3::after{content:'.';color:var(--red)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cols .cap{display:block;color:var(--meta);margin-bottom:8px}
-.cols p{margin:0}
+.cols p{margin:0;font-size:15px;line-height:1.6}
 .cols .done{border-left:3px solid var(--red);padding-left:18px}
 .cols .done .cap{color:var(--red)}
 @media(max-width:860px){.panel{grid-template-columns:1fr}.pic{min-height:190px}.cols{grid-template-columns:1fr}}
 </style>
-<section class="ch">
+<section class="ch" id="challenges">
   <div class="wrap">
     <h2 class="rise">The challenges, and where I've solved them before<i>.</i></h2>
     <div class="tabs cap" role="tablist" aria-label="Challenges" id="tabs"></div>
@@ -149,8 +148,16 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 .stop ul{margin:0;padding-left:16px;color:rgba(255,255,255,.8);font-size:15px;line-height:1.55}
 .stop li{margin-bottom:6px}
 .stop li::marker{color:var(--red)}
-.line{position:absolute;left:32px;right:calc((100% - 2*clamp(18px,3vw,36px))/3 - 32px);top:31px;border-top:3px dotted rgba(255,255,255,.5);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.16,1,.3,1) .2s}
+.line{position:absolute;left:32px;right:calc((100% - 2*clamp(18px,3vw,36px))/3 - 32px);top:31px;border-top:2px dotted rgba(255,255,255,.22);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.16,1,.3,1) .2s}
 .days.in .line{transform:none}
+.fill{position:absolute;left:32px;right:calc((100% - 2*clamp(18px,3vw,36px))/3 - 32px);top:30px;height:3px;background:var(--red);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1);z-index:0}
+.stop{cursor:pointer}
+.stop>*:not(.ring){transition:opacity .4s}
+.stop:not(.on)>*:not(.ring){opacity:.4}
+.stop:not(.on) .ring{filter:saturate(.35) brightness(.7)}
+.stop:focus-visible{outline:3px solid var(--yellow);outline-offset:8px}
+.stop.on .ring{box-shadow:0 0 0 8px rgba(255,255,255,.08)}
+.days .hint{color:rgba(255,255,255,.45);margin:14px 0 0;font-size:12px}
 .ring{position:relative;z-index:1;transform:scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
 .days.in .ring{transform:none}
 .days.in .stop:nth-child(2) .ring{transition-delay:.1s}.days.in .stop:nth-child(3) .ring{transition-delay:.8s}.days.in .stop:nth-child(4) .ring{transition-delay:1.5s}
@@ -159,18 +166,21 @@ h2 i,h1 i{font-style:normal;color:var(--red)}
 <section class="days" id="days">
   <div class="wrap">
     <h2 class="rise">A first 90 days<i>.</i></h2>
+    <p class="hint cap">Tap a stage</p>
     <div class="track">
       <div class="line" aria-hidden="true"></div>
-      <div class="stop rise"><div class="ring" style="background:var(--yellow)">30</div><p class="when cap">Days 1–30</p><h3>Listen</h3><ul><li>Meet the XD team, the new brand creative director, Scott and key client&nbsp;leads</li><li>See how work comes into LA and where XD joins&nbsp;in</li><li>Learn how the team works across&nbsp;offices</li></ul></div>
-      <div class="stop rise"><div class="ring" style="background:var(--pink)">60</div><p class="when cap">Days 31–60</p><h3>Define</h3><ul><li>Work out who owns what together with brand&nbsp;creative</li><li>Set the craft bar and career paths with the&nbsp;team</li><li>Pick one AI approach for the office, with clear&nbsp;roles</li></ul></div>
-      <div class="stop rise"><div class="ring" style="background:var(--red);color:#fff">90</div><p class="when cap">Days 61–90</p><h3>Show</h3><ul><li>Deliver a few client wins with XD and brand working as&nbsp;one</li><li>Put prototypes in pitches</li><li>Share what's working with the other&nbsp;offices</li></ul></div>
+      <div class="fill" aria-hidden="true"></div>
+      <div class="stop rise" tabindex="0" role="button"><div class="ring" style="background:var(--yellow)">30</div><p class="when cap">Days 1–30</p><h3>Listen</h3><ul><li>Meet the XD team, the new brand creative director, Scott and key client&nbsp;leads</li><li>See how work comes into LA and where XD joins&nbsp;in</li><li>Learn how the team works across&nbsp;offices</li></ul></div>
+      <div class="stop rise" tabindex="0" role="button"><div class="ring" style="background:var(--pink)">60</div><p class="when cap">Days 31–60</p><h3>Define</h3><ul><li>Work out who owns what together with brand&nbsp;creative</li><li>Set the craft bar and career paths with the&nbsp;team</li><li>Pick one AI approach for the office, with clear&nbsp;roles</li></ul></div>
+      <div class="stop rise" tabindex="0" role="button"><div class="ring" style="background:var(--red);color:#fff">90</div><p class="when cap">Days 61–90</p><h3>Show</h3><ul><li>Deliver a few client wins with XD and brand working as&nbsp;one</li><li>Put prototypes in pitches</li><li>Share what's working with the other&nbsp;offices</li></ul></div>
     </div>
   </div>
 </section>
 
 <style>
 .next{padding:clamp(64px,8vw,104px) 0}
-.qs{max-width:780px;margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--hair)}
+.qs{max-width:820px;margin:32px 0 0;padding:6px clamp(20px,3vw,32px);list-style:none;background:var(--card);border:1px solid var(--hair)}
+.qs li:last-child{border-bottom:0}
 .qs li{padding:14px 0 14px 30px;position:relative;font-size:16px;border-bottom:1px solid var(--hair)}
 .qs li::before{content:'';position:absolute;left:0;top:21px;width:11px;height:11px;border-radius:50%;background:var(--c)}
 footer{background:#000;color:rgba(255,255,255,.86);padding:36px 0;font-size:16px}
@@ -190,6 +200,24 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--red)}
   </div>
 </section>
 
+<style>
+.thanks{padding:clamp(72px,9vw,120px) 0;position:relative;overflow:hidden;border-top:1px solid var(--hair)}
+.thanks .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.thanks h2{font-size:clamp(44px,7vw,92px);letter-spacing:-.045em}
+.thanks p{max-width:34em;margin:22px 0 0;font-size:18px}
+.thanks .mark{width:clamp(120px,16vw,200px);height:auto}
+@media(max-width:720px){.thanks .wrap{grid-template-columns:1fr}.thanks .mark{width:100px}}
+</style>
+<section class="thanks">
+  <div class="wrap">
+    <div class="rise">
+      <h2>Thanks, Bryan<i>.</i></h2>
+      <p>Thanks so much for the conversation this morning. I loved hearing how the group has grown and where you want to take it, and I'd love to help shape what XD becomes in&nbsp;LA.</p>
+    </div>
+    <svg class="mark spin" style="animation-delay:.2s" viewBox="950 185 205 205" aria-hidden="true"><path fill-rule="evenodd" d="M960.601 254.752L959.845 258.533L960.601 260.045L962.87 260.802L964.382 262.314H965.894L981.775 270.632H983.287L995.386 276.682H996.899L1000.68 278.95H1002.19L1005.97 281.219H1007.49L1011.27 283.488H1012.78L1016.56 285.756L1023.37 288.025L1028.66 291.05H1030.17L1038.49 295.587L1001.44 323.566L986.312 337.178H985.556L977.237 345.496H976.481L971.944 350.033L968.919 351.546L968.163 353.058L968.919 356.839L972.7 357.595L975.725 356.083L1005.22 329.616L1019.58 319.029L1022.61 316.004L1040 303.905L1040.76 304.661V314.492L1041.51 315.248V376.5L1043.78 378.013H1046.05L1048.32 375.744V307.686L1047.56 306.93V302.393L1048.32 301.636L1051.35 302.393L1052.86 303.905L1056.64 305.417L1058.15 306.93L1061.93 308.442L1072.52 315.248L1076.3 316.76L1077.81 318.273L1081.59 319.785L1083.11 321.298L1086.89 322.81L1088.4 324.322L1092.18 325.835L1093.69 327.347L1097.47 328.86L1102.77 332.641L1118.65 340.959L1125.45 345.496L1130.75 347.765L1132.26 349.277L1139.82 353.058L1143.6 352.302L1144.36 350.79L1143.6 347.009L1126.21 337.934L1124.7 336.422L1120.92 334.909L1119.4 333.397L1094.45 319.785L1089.16 316.004L1085.37 314.492L1083.86 312.979L1080.08 311.467L1078.57 309.955L1074.79 308.442L1073.27 306.93L1069.49 305.417L1067.98 303.905L1064.2 302.393L1052.1 294.831L1083.11 272.145L1112.6 252.483L1125.45 242.653L1133.01 235.091H1133.77L1143.6 224.504V220.723L1142.09 219.21H1139.06L1122.43 235.847L1114.11 242.653L1071.76 271.388L1048.32 288.781L1047.56 288.025V250.215L1046.81 249.459V232.822L1046.05 232.066V196.524L1043.78 195.012H1041.51L1040 195.768L1039.25 197.281V234.334L1040 235.091V254.752L1040.76 255.508V288.025L1040 288.781L1028.66 282.731H1027.15L1023.37 280.463H1021.85L1018.07 278.194H1016.56L1007.49 273.657H1005.97L1002.19 271.388L995.386 269.12L990.093 266.095H988.58L964.382 253.996L960.601 254.752Z" fill="#eb1000"/></svg>
+  </div>
+</section>
+
 <footer>
   <div class="wrap"><b>christine sheller</b> &nbsp;·&nbsp; christinesheller@gmail.com &nbsp;·&nbsp; 267-231-1852 &nbsp;·&nbsp; <a href="https://shellerville.com">shellerville.com</a></div>
 </footer>
@@ -198,8 +226,8 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--red)}
 {
 const arts={
  team:`<div style="inset:0;background:#0887a0"></div><div style="left:58%;top:22%;width:30%;height:78%;background:#fafaf8;border-radius:200px 200px 0 0"></div><div style="left:14%;top:16%;width:26%;aspect-ratio:1;border-radius:50%;background:#ffbe00"></div><svg style="left:14%;top:56%;width:26%" viewBox="0 0 40 30"><path d="M4 4l32 22M36 4 4 26" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg>`,
- core:`<div style="inset:0;background:#eb1000"></div><div style="right:-14%;top:-24%;width:56%;aspect-ratio:1;border-radius:50%;background:#ffbe00"></div><div style="left:30%;top:52%;width:80%;height:13%;border-radius:100px;background:#2b2b2b"></div><div style="left:18%;top:70%;width:90%;height:13%;border-radius:100px;background:#2b2b2b"></div><svg style="left:14%;top:22%;width:38%" viewBox="0 0 80 24" fill="none"><path d="M2 20c6-10 10-10 14 0s8 10 12-2 10-14 14-2 8 12 14 0 10-14 22-12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
- ai:`<div style="inset:0;background:#000"></div><div style="left:22%;top:12%;width:56%;aspect-ratio:1;background:#eb1000;transform-origin:center;rotate:45deg"></div><div style="left:44%;top:46%;width:46%;height:16%;border-radius:100px;background:#ee93ac"></div><svg style="left:30%;top:14%;width:30%" viewBox="0 0 40 40"><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g></svg><div style="left:-10%;bottom:-20%;width:40%;aspect-ratio:1;border-radius:50%;background:#fafaf8"></div>`,
+ core:`<div style="inset:0;background:#eb1000"></div><div style="right:-14%;top:-24%;width:56%;aspect-ratio:1;border-radius:50%;background:#ffbe00"></div><div style="left:30%;top:52%;width:80%;height:13%;border-radius:100px;background:#2b2b2b"></div><div style="left:18%;top:70%;width:90%;height:13%;border-radius:100px;background:#2b2b2b"></div><svg style="left:12%;top:20%;width:42%" viewBox="-4 -4 88 32" fill="none"><path d="M2 20c6-10 10-10 14 0s8 10 12-2 10-14 14-2 8 12 14 0 10-14 22-12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ ai:`<div style="inset:0;background:#000"></div><div style="left:22%;top:12%;width:56%;aspect-ratio:1;background:#eb1000;transform-origin:center;rotate:45deg"></div><div style="left:44%;top:46%;width:46%;height:16%;border-radius:100px;background:#ee93ac"></div><svg class="" style="left:28%;top:16%;width:34%" viewBox="950 185 205 205" aria-hidden="true"><path fill-rule="evenodd" d="M960.601 254.752L959.845 258.533L960.601 260.045L962.87 260.802L964.382 262.314H965.894L981.775 270.632H983.287L995.386 276.682H996.899L1000.68 278.95H1002.19L1005.97 281.219H1007.49L1011.27 283.488H1012.78L1016.56 285.756L1023.37 288.025L1028.66 291.05H1030.17L1038.49 295.587L1001.44 323.566L986.312 337.178H985.556L977.237 345.496H976.481L971.944 350.033L968.919 351.546L968.163 353.058L968.919 356.839L972.7 357.595L975.725 356.083L1005.22 329.616L1019.58 319.029L1022.61 316.004L1040 303.905L1040.76 304.661V314.492L1041.51 315.248V376.5L1043.78 378.013H1046.05L1048.32 375.744V307.686L1047.56 306.93V302.393L1048.32 301.636L1051.35 302.393L1052.86 303.905L1056.64 305.417L1058.15 306.93L1061.93 308.442L1072.52 315.248L1076.3 316.76L1077.81 318.273L1081.59 319.785L1083.11 321.298L1086.89 322.81L1088.4 324.322L1092.18 325.835L1093.69 327.347L1097.47 328.86L1102.77 332.641L1118.65 340.959L1125.45 345.496L1130.75 347.765L1132.26 349.277L1139.82 353.058L1143.6 352.302L1144.36 350.79L1143.6 347.009L1126.21 337.934L1124.7 336.422L1120.92 334.909L1119.4 333.397L1094.45 319.785L1089.16 316.004L1085.37 314.492L1083.86 312.979L1080.08 311.467L1078.57 309.955L1074.79 308.442L1073.27 306.93L1069.49 305.417L1067.98 303.905L1064.2 302.393L1052.1 294.831L1083.11 272.145L1112.6 252.483L1125.45 242.653L1133.01 235.091H1133.77L1143.6 224.504V220.723L1142.09 219.21H1139.06L1122.43 235.847L1114.11 242.653L1071.76 271.388L1048.32 288.781L1047.56 288.025V250.215L1046.81 249.459V232.822L1046.05 232.066V196.524L1043.78 195.012H1041.51L1040 195.768L1039.25 197.281V234.334L1040 235.091V254.752L1040.76 255.508V288.025L1040 288.781L1028.66 282.731H1027.15L1023.37 280.463H1021.85L1018.07 278.194H1016.56L1007.49 273.657H1005.97L1002.19 271.388L995.386 269.12L990.093 266.095H988.58L964.382 253.996L960.601 254.752Z" fill="#fff"/></svg><div style="left:-10%;bottom:-20%;width:40%;aspect-ratio:1;border-radius:50%;background:#fafaf8"></div>`,
  systems:`<div style="inset:0;background:#198f51"></div><div style="left:10%;top:14%;width:34%;height:34%;background:#ffbe00"></div><div style="left:50%;top:14%;width:34%;height:34%;background:#fafaf8"></div><div style="left:10%;top:54%;width:34%;height:34%;background:#ee93ac"></div><div style="left:50%;top:54%;width:34%;height:34%;border-radius:50%;background:#eb1000"></div>`,
 };
 const rows=[
@@ -215,13 +243,12 @@ const tb=[...tabs.children],pn=[...panels.children];
 const pick=i=>{tb.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});pn.forEach((p,j)=>{p.hidden=j!==i;if(j===i){const pic=p.querySelector('.pic');pic.innerHTML=pic.innerHTML}})};
 tb.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?(i+1)%tb.length:e.key==='ArrowLeft'?(i-1+tb.length)%tb.length:e.key==='Home'?0:e.key==='End'?tb.length-1:null;if(n===null)return;e.preventDefault();pick(n);tb[n].focus();tb[n].scrollIntoView({block:'nearest',inline:'nearest'})})});
 
-const cols=['#eb1000','#ffbe00','#0887a0','#ee93ac','#198f51','#000'];
-const person=(c,k)=>{const sh=k%3;return `<svg viewBox="0 0 16 24" aria-hidden="true">${sh===0?`<circle cx="8" cy="5" r="4.5" fill="${c}"/>`:sh===1?`<rect x="3.5" y=".5" width="9" height="9" fill="${c}"/>`:`<path d="M3.5 9.5a4.5 4.5 0 0 1 9 0z" fill="${c}"/>`}<path d="M1 24v-6a7 7 0 0 1 14 0v6z" fill="${c}"/></svg>`};
+const person=(c,k)=>{const sh=k%3;const head=sh===0?`<circle cx="10" cy="10" r="9" fill="${c}"/>`:sh===1?`<ellipse cx="10" cy="10" rx="7.5" ry="9.5" fill="${c}"/>`:`<rect x="1.5" y="1.5" width="17" height="17" rx="2" fill="${c}"/>`;return `<svg viewBox="0 0 20 20" aria-hidden="true">${head}<circle cx="7.3" cy="8.4" r="1.3" fill="#fff"/><circle cx="12.7" cy="8.4" r="1.3" fill="#fff"/><path d="M6.6 12.2q3.4 3.4 6.8 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const crowds=[...document.querySelectorAll('.stat')].map(st=>{
   const el=st.querySelector('.people'),num=st.querySelector('.count');
   const from=+el.dataset.from,to=+el.dataset.to,nTo=+num.dataset.to,plus=num.dataset.plus;
-  el.innerHTML=Array.from({length:to},(_,i)=>person(cols[(i*7)%cols.length],i)).join('');
+  el.innerHTML=Array.from({length:to},(_,i)=>person(el.dataset.color,i*5%7)).join('');
   const kids=[...el.children];
   const show=n=>kids.forEach((k,i)=>k.classList.toggle('on',i<n));
   if(reduce){show(to);num.textContent=nTo+(plus?'+':'');return null}
@@ -236,6 +263,12 @@ const crowds=[...document.querySelectorAll('.stat')].map(st=>{
   return {st,run};
 }).filter(Boolean);
 crowds.forEach(c=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){c.run();o.disconnect()}},{threshold:.3}).observe(c.st));
+
+const stops=[...document.querySelectorAll('.stop')],fill=document.querySelector('.fill');let auto=[];
+const setOn=i=>{stops.forEach((st,j)=>{st.classList.toggle('on',j===i);st.setAttribute('aria-pressed',j===i)});fill.style.setProperty('--p',i/(stops.length-1))};
+const stopAuto=()=>{auto.forEach(clearTimeout);auto=[]};
+stops.forEach((st,i)=>{['mouseenter','focus','click'].forEach(ev=>st.addEventListener(ev,()=>{stopAuto();setOn(i)}));st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopAuto();setOn(i)}})});
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();if(reduce){setOn(0);return}setOn(0);auto=[setTimeout(()=>setOn(1),1800),setTimeout(()=>setOn(2),3600)]},{threshold:.4}).observe(document.getElementById('days'));
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.2});
 document.querySelectorAll('.rise,#days').forEach(el=>io.observe(el));
