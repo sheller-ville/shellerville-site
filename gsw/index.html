@@ -21,6 +21,7 @@ h1,h2,h3{color:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.035
 h2{font-size:clamp(32px,4.6vw,48px)}
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
+.pd{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--red);margin-left:.05em;vertical-align:baseline}
 h2 i,h1 i{font-style:normal;color:var(--red)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
 .paper{background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px);background-size:22px 22px}
@@ -58,7 +59,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="copy">
       <p class="by cap"><b>Christine Sheller</b> &nbsp;·&nbsp; for Bryan&nbsp;Roman,&nbsp;GSW</p>
-      <h1>Experience design in LA. <i>Here's how I'd&nbsp;start.</i></h1>
+      <h1>Experience design in LA. <i>Here's how I'd&nbsp;start<span class="pd"></span></i></h1>
       <p class="lede">Some notes after our call: what I heard, where I've <a href="#challenges">done this before</a>, and what my first 90&nbsp;days could look&nbsp;like.</p>
     </div>
     <div class="art" aria-hidden="true">
@@ -89,7 +90,7 @@ html{scroll-behavior:smooth}
 </style>
 <section class="heard paper">
   <div class="wrap">
-    <h2 class="rise">What I heard<i>.</i></h2>
+    <h2 class="rise">What I heard<span class="pd"></span></h2>
     <div class="grid2">
       <div class="stat rise"><div class="n"><span class="count" data-from="30" data-to="130">30</span></div><p>Santa Monica has grown from 30 to 130, with a new creative director on brand creative and no dedicated XD leader&nbsp;yet.</p><div class="people" data-from="30" data-to="130" data-color="#eb1000"></div></div>
       <div class="stat rise"><div class="n"><span class="count" data-from="35" data-to="40" data-plus="1">35</span></div><p>The XD group is 35 today with potential to grow past 40 in&nbsp;2027.</p><div class="people" data-from="35" data-to="42" data-color="#0887a0"></div></div>
@@ -119,8 +120,8 @@ html{scroll-behavior:smooth}
 .pic>:nth-child(2){animation-delay:.08s}.pic>:nth-child(3){animation-delay:.16s}.pic>:nth-child(4){animation-delay:.24s}.pic>:nth-child(5){animation-delay:.32s}
 .body{padding:clamp(24px,3.2vw,40px);display:grid;gap:20px;align-content:center}
 .body .num{color:var(--meta)}
-.body h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
-.body h3::after{content:'.';color:var(--red)}
+.body h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;margin-bottom:14px}
+.body h3::after{content:'';display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--red);margin-left:.05em}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cols .cap{display:block;color:var(--meta);margin-bottom:8px}
 .cols p{margin:0;font-size:15px;line-height:1.6}
@@ -130,7 +131,7 @@ html{scroll-behavior:smooth}
 </style>
 <section class="ch" id="challenges">
   <div class="wrap">
-    <h2 class="rise">The challenges, and where I've solved them before<i>.</i></h2>
+    <h2 class="rise">The challenges, and where I've solved them before<span class="pd"></span></h2>
     <div class="tabs cap" role="tablist" aria-label="Challenges" id="tabs"></div>
     <div id="panels"></div>
   </div>
@@ -143,7 +144,7 @@ html{scroll-behavior:smooth}
 .stop{position:relative}
 .ring{width:64px;height:64px;border-radius:50%;margin-bottom:22px;display:grid;place-items:center;font-weight:800;color:#000;font-size:18px}
 .stop h3{color:#fff;font-size:28px;margin-bottom:6px}
-.stop h3::after{content:'.';color:var(--red)}
+.stop h3::after{content:'';display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--red);margin-left:.05em}
 .stop .when{color:rgba(255,255,255,.6);margin:0 0 10px}
 .stop ul{margin:0;padding-left:16px;color:rgba(255,255,255,.8);font-size:15px;line-height:1.55}
 .stop li{margin-bottom:6px}
@@ -165,8 +166,7 @@ html{scroll-behavior:smooth}
 </style>
 <section class="days" id="days">
   <div class="wrap">
-    <h2 class="rise">A first 90 days<i>.</i></h2>
-    <p class="hint cap">Tap a stage</p>
+    <h2 class="rise">A first 90 days<span class="pd"></span></h2>
     <div class="track">
       <div class="line" aria-hidden="true"></div>
       <div class="fill" aria-hidden="true"></div>
@@ -184,16 +184,16 @@ html{scroll-behavior:smooth}
 .qs li{padding:14px 0 14px 30px;position:relative;font-size:16px;border-bottom:1px solid var(--hair)}
 .qs li::before{content:'';position:absolute;left:0;top:21px;width:11px;height:11px;border-radius:50%;background:var(--c)}
 footer{background:#000;color:rgba(255,255,255,.86);padding:36px 0;font-size:16px}
-footer b{color:#fff}footer b::after{content:'.';color:var(--red)}
+footer b{color:#fff}footer b::after{content:'';display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);margin-left:.06em}
 footer a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--red)}
 </style>
 <section class="next paper">
   <div class="wrap">
-    <h2 class="rise">What I'd want to learn next<i>.</i></h2>
+    <h2 class="rise">What I'd want to learn next<span class="pd"></span></h2>
     <ul class="qs">
       <li class="rise" style="--c:var(--red)">How does the new brand creative director see the partnership?</li>
       <li class="rise" style="--c:var(--yellow)">Which clients and pitches would benefit most from XD in the next six months?</li>
-      <li class="rise" style="--c:var(--teal)">What's next on your AI roadmap for the group, and where could LA&nbsp;help?</li>
+      <li class="rise" style="--c:var(--teal)">What's next on your AI roadmap for the group, and how can I&nbsp;help?</li>
       <li class="rise" style="--c:var(--pink)">How do the XD leads in the other offices want to work with&nbsp;LA?</li>
       <li class="rise" style="--c:var(--green)">What's working today that we should protect?</li>
     </ul>
@@ -211,7 +211,7 @@ footer a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--red)}
 <section class="thanks">
   <div class="wrap">
     <div class="rise">
-      <h2>Thanks, Bryan<i>.</i></h2>
+      <h2>Thanks, Bryan<span class="pd"></span></h2>
       <p>Thanks so much for the conversation this morning. I loved hearing how the group has grown and where you want to take it, and I'd love to help shape what XD becomes in&nbsp;LA.</p>
     </div>
     <svg class="mark spin" style="animation-delay:.2s" viewBox="950 185 205 205" aria-hidden="true"><path fill-rule="evenodd" d="M960.601 254.752L959.845 258.533L960.601 260.045L962.87 260.802L964.382 262.314H965.894L981.775 270.632H983.287L995.386 276.682H996.899L1000.68 278.95H1002.19L1005.97 281.219H1007.49L1011.27 283.488H1012.78L1016.56 285.756L1023.37 288.025L1028.66 291.05H1030.17L1038.49 295.587L1001.44 323.566L986.312 337.178H985.556L977.237 345.496H976.481L971.944 350.033L968.919 351.546L968.163 353.058L968.919 356.839L972.7 357.595L975.725 356.083L1005.22 329.616L1019.58 319.029L1022.61 316.004L1040 303.905L1040.76 304.661V314.492L1041.51 315.248V376.5L1043.78 378.013H1046.05L1048.32 375.744V307.686L1047.56 306.93V302.393L1048.32 301.636L1051.35 302.393L1052.86 303.905L1056.64 305.417L1058.15 306.93L1061.93 308.442L1072.52 315.248L1076.3 316.76L1077.81 318.273L1081.59 319.785L1083.11 321.298L1086.89 322.81L1088.4 324.322L1092.18 325.835L1093.69 327.347L1097.47 328.86L1102.77 332.641L1118.65 340.959L1125.45 345.496L1130.75 347.765L1132.26 349.277L1139.82 353.058L1143.6 352.302L1144.36 350.79L1143.6 347.009L1126.21 337.934L1124.7 336.422L1120.92 334.909L1119.4 333.397L1094.45 319.785L1089.16 316.004L1085.37 314.492L1083.86 312.979L1080.08 311.467L1078.57 309.955L1074.79 308.442L1073.27 306.93L1069.49 305.417L1067.98 303.905L1064.2 302.393L1052.1 294.831L1083.11 272.145L1112.6 252.483L1125.45 242.653L1133.01 235.091H1133.77L1143.6 224.504V220.723L1142.09 219.21H1139.06L1122.43 235.847L1114.11 242.653L1071.76 271.388L1048.32 288.781L1047.56 288.025V250.215L1046.81 249.459V232.822L1046.05 232.066V196.524L1043.78 195.012H1041.51L1040 195.768L1039.25 197.281V234.334L1040 235.091V254.752L1040.76 255.508V288.025L1040 288.781L1028.66 282.731H1027.15L1023.37 280.463H1021.85L1018.07 278.194H1016.56L1007.49 273.657H1005.97L1002.19 271.388L995.386 269.12L990.093 266.095H988.58L964.382 253.996L960.601 254.752Z" fill="#eb1000"/></svg>
@@ -248,7 +248,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const crowds=[...document.querySelectorAll('.stat')].map(st=>{
   const el=st.querySelector('.people'),num=st.querySelector('.count');
   const from=+el.dataset.from,to=+el.dataset.to,nTo=+num.dataset.to,plus=num.dataset.plus;
-  el.innerHTML=Array.from({length:to},(_,i)=>person(el.dataset.color,i*5%7)).join('');
+  el.innerHTML=Array.from({length:to},(_,i)=>person(i<from?'#b9b9b4':el.dataset.color,i*5%7)).join('');
   const kids=[...el.children];
   const show=n=>kids.forEach((k,i)=>k.classList.toggle('on',i<n));
   if(reduce){show(to);num.textContent=nTo+(plus?'+':'');return null}
