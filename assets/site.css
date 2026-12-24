@@ -588,7 +588,7 @@ p,dd,li,.h3,.h4{text-wrap:pretty}
 .case-grid a.feature .h3{font-size:clamp(28px,3vw,40px);line-height:1.1}
 .case-grid a.feature p{font-size:17px}
 @media (max-width:800px){.case-grid a.feature{grid-template-columns:1fr;gap:16px}}
-/* landing: rows of two, three, two under the feature. Every photo has a printer slot: the total shows, hover prints the rest */
+/* landing: rows of two, three, two under the feature. Every photo carries one stat in a black circle */
 @media (min-width:1001px){
   .case-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .case-grid a{grid-column:span 2}
@@ -596,25 +596,16 @@ p,dd,li,.h3,.h4{text-wrap:pretty}
   .case-grid a:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(8)) .ph{aspect-ratio:16/10}
   .case-grid a:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(8)) .h3{font-size:30px}
 }
-.case-grid .ph{--slot:var(--red);border-top:12px solid var(--slot)}
-.case-grid a:nth-child(5n+2) .ph{--slot:var(--yellow)}
-.case-grid a:nth-child(5n+3) .ph{--slot:var(--teal)}
-.case-grid a:nth-child(5n+4) .ph{--slot:var(--pink)}
-.case-grid a:nth-child(5n+5) .ph{--slot:var(--green)}
-.rc{position:absolute;top:0;right:24px;width:min(216px,60%);padding:22px 18px 28px;color:var(--black);display:flex;flex-direction:column;gap:9px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28));
-  transform:translateY(calc(-100% + 88px));transition:transform .5s steps(9,end)}
-.rc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--white);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
-.rc .ln{display:flex;justify-content:space-between;gap:10px;font:600 13px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.rc .tot{border-top:2px solid var(--black);margin-top:3px;padding-top:12px;text-align:right;font:800 17px/1 var(--font);letter-spacing:-.02em;white-space:nowrap}
-.rc .tot b{font-size:32px;letter-spacing:-.04em;margin-right:.06em}
-.case-grid .feature .rc{width:260px;right:36px}
-.case-grid a.pending .rc{transform:translateY(-101%)}
-.case-grid a:hover .rc,.case-grid a:focus-visible .rc{transform:none}
-.case-grid a:not(:hover) .rc{transition-delay:.15s}
+.case-grid .dot{position:absolute;top:18px;right:18px;width:148px;aspect-ratio:1;border-radius:50%;background:var(--black);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 15px;text-align:center;text-wrap:balance}
+.case-grid .dot{box-shadow:0 0 0 4px var(--white)}
+.case-grid a[href*=figpals] .dot{top:auto;bottom:18px}
+.case-grid .dot b{font:800 34px/1 var(--font);letter-spacing:-.04em;white-space:nowrap}
+.case-grid .dot span{font:600 13px/1.25 var(--font);letter-spacing:-.005em}
+.case-grid .feature .dot{width:176px;top:24px;right:24px}
+.case-grid .feature .dot b{font-size:46px}
+.case-grid .feature .dot span{font-size:15px}
+@media (max-width:1000px){.case-grid .dot,.case-grid .feature .dot{width:132px;top:12px;right:12px;padding:0 12px}.case-grid a[href*=figpals] .dot{bottom:12px}.case-grid .dot b,.case-grid .feature .dot b{font-size:29px}.case-grid .dot span,.case-grid .feature .dot span{font-size:12px}}
 .case-grid .flag{top:auto;bottom:14px}
-/* the CritBeat receipt stays off its headline */
-.case-grid a[href*=critbeat] .rc{right:14px;width:176px}
-@media (max-width:1000px){.case-grid a[href*=critbeat] .rc{right:10px;width:112px;padding-inline:12px}.case-grid a[href*=critbeat] .tot{font-size:15px;margin-top:12px}.case-grid a[href*=critbeat] .tot b{font-size:26px}}
 .os{grid-template-columns:repeat(var(--c,4),minmax(0,1fr))}
 @media (max-width:1100px){.os{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.os{grid-template-columns:1fr}}
