@@ -602,9 +602,10 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .cs-lead-img{padding-top:0;padding-bottom:0}
 @media (max-width:640px){.cs-head{padding:36px 0 32px}}
 .cs-head + .section:not(.cs-lead-img){padding-top:72px}
-/* landing receipt: feeds slowly out of the printer slot, then gets checked */
-.ready .a-print{animation:shPrint 2.2s steps(14,end) both}
-.h-cases .d6{animation-delay:2.4s!important}
+/* landing receipt: feeds out of the printer slot, everything settled inside a second */
+.ready .h-cases .a-print{animation:shPrint .7s steps(8,end) both}
+.ready .h-cases :is(.a-rise,.a-drop,.a-pop){animation-duration:.6s}
+.h-cases .d3{animation-delay:.2s!important}.h-cases .d4{animation-delay:.3s!important}
 /* partner chips in the brand palette */
 .chips > span{border:0;transition:transform var(--dur-base) var(--ease-pop)}
 .chips > span:nth-child(6n+1){background:var(--yellow);color:var(--black)}
