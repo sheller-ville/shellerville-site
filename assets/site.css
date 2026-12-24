@@ -719,6 +719,8 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .hero[data-settle]{transition:background .6s,color .6s var(--ease-out)}
 .hero[data-settle] .hero-art{transition:opacity .5s var(--ease-out)}
 .hero[data-settle] .hero-art.alt{opacity:0;pointer-events:none}
+/* small screens put the art in the flow, so the hidden previews have to stack on the home art or they leave blank space */
+@media (max-width:900px){.hero[data-settle] .hero-art.alt{position:absolute;margin:0}}
 .hero[data-preview] .hero-art.home{opacity:0}
 .hero[data-preview="leading"] .hero-art.alt[data-alt="leading"],.hero[data-preview="teaching"] .hero-art.alt[data-alt="teaching"],.hero[data-preview="thinking"] .hero-art.alt[data-alt="thinking"]{opacity:1}
 .hero[data-settle] .grab [fill]{transition:fill .6s var(--ease-out)}
