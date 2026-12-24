@@ -15,3 +15,10 @@
   to = "/lab.html"
   status = 301
   force = true
+
+# case study generator: source files stay in the repo, never on the site
+[[redirects]]
+  from = "/gen/*"
+  to = "/case-studies.html"
+  status = 301
+  force = true
