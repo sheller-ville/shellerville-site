@@ -323,6 +323,10 @@ a{color:inherit}
 .facts div:last-child{border:0}
 .facts dt{font:600 13px/1.3 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--legal);margin-bottom:4px}
 .facts dd{margin:0;font:700 16px/1.4 var(--font);color:var(--black)}
+.story .wrap:has(.facts-photo){align-items:stretch}
+.facts-photo{display:flex;flex-direction:column}
+.facts-photo img{display:block;width:100%;height:auto;flex:1 0 auto;aspect-ratio:470/316;object-fit:cover;object-position:50% 20%}
+@media (max-width:600px){.facts-photo img{aspect-ratio:1}}
 @media (max-width:900px){.story .wrap{grid-template-columns:1fr}.story .card-w{padding:28px 24px}.story .card-w p{font-size:19px}}
 /* inner heroes: at 1440 the art sits 1:1 with the Figma frame (810 minus the 72px nav) */
 .hero:has(.hero-art.full) .wrap{min-height:clamp(520px,51.25vw,738px)}
