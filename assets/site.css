@@ -842,3 +842,30 @@ main h1,main h2,main h3,main h4,main p,main li,main dd,main dt{overflow-wrap:nor
 .herokit .tray-acts svg{width:14px;height:14px}
 .herokit .tray-note{order:3;flex-basis:100%;margin:0}
 @media (max-width:1180px){.herokit .tray-kit{grid-template-columns:repeat(6,42px)}}
+
+/* home, Dec 2026: cards come straight after the hero, the work heading matches the others, and the AI section */
+.hero[data-settle] .lede{max-width:620px}
+.hero + .pillars{padding-top:110px}
+.hero + .pillars .head{border-top:0;padding-top:28px}
+@media (max-width:640px){.hero + .pillars{padding-top:52px}}
+.work .h2{max-width:880px;margin:18px 0 20px;text-wrap:wrap}
+.makes{overflow:hidden}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 41.9%;background:var(--white)}
+.sheet .say{align-self:center;padding:48px 0 48px 48px}
+.sheet .h2{color:var(--black);margin:0 0 24px}
+.phones{display:block;width:100%;height:auto;align-self:end;overflow:visible}
+.phones .phone,.phones .picker{transition:transform .9s var(--ease-out)}
+.phones .p2{transition-delay:.12s}
+.phones .p3{transition-delay:.24s}
+.phones .picker{transition-delay:.6s}
+.phones text{font:600 16px/1 var(--font);fill:#000}
+.sheet.pending .phone{transform:translateY(90px)}
+.sheet.pending .picker{transform:translate(70px,90px)}
+@media (max-width:1300px){.phones .picker{transform:translateX(-44px)}}
+@media (max-width:1000px){.sheet .lede br{display:none}}
+@media (max-width:760px){
+  .sheet{grid-template-columns:1fr}
+  .sheet .h2 br{display:none}
+  .sheet .say{padding:36px 24px 0}
+  .phones{width:calc(100% - 24px);max-width:420px;margin:28px 0 0 auto}
+}
