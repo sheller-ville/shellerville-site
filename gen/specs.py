@@ -4,7 +4,7 @@ build.py adds the non-breaking spaces and the .nwh spans. Slides are (image, alt
 PAGES = {
     'ironman': {
         'name': 'IRONMAN',
-        'tags': ['Experience strategy', 'Design systems', 'Research'],
+        'tags': ['Product', 'Design systems', 'Research'],
         'title': 'Going the distance for IRONMAN’s fans and athletes.',
         'lede': 'IRONMAN’s content platform was reaching end of life, and leadership wanted a new site on an ambitious clock. We launched the Pro Series first, in 75 days, then rebuilt Ironman.com on a design system their team could run on their own.',
         'client': 'IRONMAN',
@@ -178,7 +178,7 @@ PAGES = {
     },
     'rec': {
         'name': 'REC',
-        'tags': ['AI', 'Mobile', 'Research'],
+        'tags': ['Product', 'AI', 'Mobile'],
         'title': 'An AI assistant with a real person’s warmth.',
         'lede': 'REC, a Philadelphia makerspace, was opening in Miami and outgrowing its manual processes. We built a member app, then Scarlet AI, an assistant inspired by their Membership Director, live in under 30 days.',
         'client': 'REC',
@@ -354,7 +354,7 @@ PAGES = {
     },
     'fs-brand': {
         'name': 'FS Investments brand',
-        'tags': ['Brand', 'Design systems', 'Leadership'],
+        'tags': ['Product', 'Brand', 'Design systems'],
         'title': 'Seven brands into one.',
         'lede': 'FS Investments was growing fast with seven product brands, all lost in a sea of financial-services blue. I led the in-house team alongside outside brand partners to unify them, then consolidated the scattered product websites into one platform.',
         'client': 'FS Investments',

@@ -439,12 +439,10 @@ p,dd,li,.h3,.h4{text-wrap:pretty}
 .case-grid .ph{position:relative;aspect-ratio:440/302;overflow:hidden;margin-bottom:10px;background:var(--hair)}
 .case-grid .ph img,.case-grid .ph svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-slow) var(--ease-out)}
 .case-grid a:hover .ph img,.case-grid a:hover .ph svg{transform:scale(1.05)}
-.case-grid .flag{position:absolute;top:14px;left:14px;background:var(--yellow);color:var(--black);font:600 12px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px}
+.case-grid .flag{position:absolute;left:0;bottom:24px;background:var(--black);color:var(--white);font:600 16px/1.35 var(--cond);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;padding:10px 16px}
+@media (max-width:600px){.case-grid .flag{font-size:14px;padding:8px 12px;bottom:14px}}
 .case-grid .h3{color:var(--black);font-size:24px}
 .case-grid p{margin:0;font-size:15px}
-.case-grid .go{margin-top:auto;padding-top:8px;font:700 15px/1.2 var(--font);color:var(--black)}
-.case-grid .go .arr{display:inline-block;transition:transform var(--dur-base) var(--ease-pop)}
-.case-grid a:hover .go .arr{transform:translateX(5px)}
 @media (max-width:1000px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.case-grid{grid-template-columns:1fr}}
 
@@ -588,7 +586,7 @@ p,dd,li,.h3,.h4{text-wrap:pretty}
 .case-grid a.feature .h3{font-size:clamp(28px,3vw,40px);line-height:1.1}
 .case-grid a.feature p{font-size:17px}
 @media (max-width:800px){.case-grid a.feature{grid-template-columns:1fr;gap:16px}}
-/* landing: rows of two, three, two under the feature. Every photo carries one stat in a black circle */
+/* landing: rows of two, three, two under the feature. Every photo carries one black tag, flush left */
 @media (min-width:1001px){
   .case-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .case-grid a{grid-column:span 2}
@@ -596,16 +594,9 @@ p,dd,li,.h3,.h4{text-wrap:pretty}
   .case-grid a:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(8)) .ph{aspect-ratio:16/10}
   .case-grid a:is(:nth-child(2),:nth-child(3),:nth-child(7),:nth-child(8)) .h3{font-size:30px}
 }
-.case-grid .dot{position:absolute;top:18px;right:18px;width:148px;aspect-ratio:1;border-radius:50%;background:var(--black);color:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 15px;text-align:center;text-wrap:balance}
-.case-grid .dot{box-shadow:0 0 0 4px var(--white)}
-.case-grid a[href*=figpals] .dot{top:auto;bottom:18px}
-.case-grid .dot b{font:800 34px/1 var(--font);letter-spacing:-.04em;white-space:nowrap}
-.case-grid .dot span{font:600 13px/1.25 var(--font);letter-spacing:-.005em}
-.case-grid .feature .dot{width:176px;top:24px;right:24px}
-.case-grid .feature .dot b{font-size:46px}
-.case-grid .feature .dot span{font-size:15px}
-@media (max-width:1000px){.case-grid .dot,.case-grid .feature .dot{width:132px;top:12px;right:12px;padding:0 12px}.case-grid a[href*=figpals] .dot{bottom:12px}.case-grid .dot b,.case-grid .feature .dot b{font-size:29px}.case-grid .dot span,.case-grid .feature .dot span{font-size:12px}}
-.case-grid .flag{top:auto;bottom:14px}
+.case-grid .st{font-weight:500;color:var(--ink)}
+.case-grid .st b{font-weight:800;color:var(--black)}
+.case-grid a.feature .st{font-size:15px}
 .os{grid-template-columns:repeat(var(--c,4),minmax(0,1fr))}
 @media (max-width:1100px){.os{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.os{grid-template-columns:1fr}}
